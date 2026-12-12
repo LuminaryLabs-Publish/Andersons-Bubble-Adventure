@@ -1,0 +1,8 @@
+{
+ "project":"Bubbly Platformer",
+ "maintenance":"Read before changes. Update decisions, revision pins, evidence and unresolved risks in place as milestones progress.",
+ "M01":"Recover manual platforming on a spatial board. Prove one complete browser level before native integration.",
+ "source":{"experiments":"b05957890f514356d2ce42e2510bbba6f424e3c9","legacyKits":"d824620b77da9a30e1b7d8dd49304bc172da1d47","engine":"7905d02139f6a9a2b553d01acc5245c3d54917d2"},
+ "history":["51d6cf50 browser board","80bc12be original OpenXR board","0f1c0f86 endless divergence","8412ebd4 manual bubbly reconstruction","d0e76a9c CMake switch"],
+ "status":"Recovered source. Testing runtime composition."
+}
