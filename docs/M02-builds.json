@@ -1,0 +1,122 @@
+{
+  "milestone": "M02",
+  "date": "2026-12-12",
+  "repository": "LuminaryLabs-Dev/NexusEngine-BubblyPlatformer",
+  "sourceCommit": "b41d73f8f35b551503bf157795dd65cfcc7fdfa3",
+  "engine": "b46bbca183fa70f201fba36fa4029041dc881a58",
+  "baselineCommit": "eff1958ebe2a6ca4117ee23d3a8d32059a637677",
+  "qualification": "partial",
+  "artifacts": {
+    "Sky-Lagoon-PICO-M02.apk": {
+      "sha256": "626afd7034076ef73cbcbf976034f6c239e4e3b446f3628b39c9b614232d6f85",
+      "bytes": 1450963,
+      "package": "dev.luminarylabs.bubbly.pico",
+      "certificateSha256": "804c3bb9070373c2ea4625393dbab00d658a118488f91d23977ab2aa78f3f13f",
+      "packageVerified": true,
+      "installation": "pending",
+      "headsetPlay": "pending",
+      "deviceAccepted": false
+    },
+    "Sky-Lagoon-Quest-M02.apk": {
+      "sha256": "c9392cd34c5fd780b5631aee594f7a4f9164035073d4442976b076b5f49812f2",
+      "bytes": 1450963,
+      "package": "dev.luminarylabs.bubbly.quest",
+      "certificateSha256": "804c3bb9070373c2ea4625393dbab00d658a118488f91d23977ab2aa78f3f13f",
+      "packageVerified": true,
+      "installation": "pending",
+      "headsetPlay": "pending",
+      "deviceAccepted": false
+    },
+    "Sky-Lagoon-Web-M02.zip": {
+      "sha256": "05065e8fb6650566102f81e14e12041a2c97bc08ace06bd9434ac1c2c5ed39c8",
+      "bytes": 525448,
+      "files": {
+        "index.html": "bd863e85f6ad87ce16bd2c79b15cce09ef28076461b164f99c8f784ea3f6dab1",
+        "2d.html": "1a1ea6003e875a8e29401b12b259e5e7c814e05e23271cff5c3f2f4a816a924b",
+        "NOTICE.txt": "bc7d4d05be3502443289156af1b05c4a727448d87a7913b9091a7b810613f649",
+        "nexusengine-build-diagnostics.json": "6af57457610b36ff1572e78a59f11b8b94364f12c37097f6fc7893ca0db11fe9"
+      }
+    }
+  },
+  "android": {
+    "abi": "arm64-v8a",
+    "api": 29,
+    "compileSdk": 35,
+    "buildTools": "35.0.0",
+    "ndk": "r27c",
+    "openxr": "1.1.58",
+    "quickjs-ng": "0.15.0",
+    "version": "0.2.0",
+    "versionCode": 20,
+    "signing": "private test",
+    "verified": [
+      "android-xr provider validation",
+      "aapt2 badging",
+      "zip integrity",
+      "16 KiB alignment check",
+      "signature",
+      "payload byte comparison"
+    ]
+  },
+  "sharedApkPayload": {
+    "assets/game.js": "abd7d61c422d64c46fcaed83840e49b7a511653e7329ec7ff7afdb0acac66293",
+    "assets/mesh.bin": "44d9c1b7a98c331fdbccf7ac3e83d13140d729c02a755fdf2cd55d34aa6aa7dc",
+    "assets/board.vert": "f60ccf5d5c665128fed77a38238165216d48f6ee57059a558fd8c1c08680def4",
+    "assets/board.frag": "52c6ed1423cfe6a0319a63bec2099701342b0b15e46f8aec57d0a15fa2333b43",
+    "lib/arm64-v8a/liblagoon.so": "7ef90e7ea0afefd24abd3283cd4540ae69e130f5e1daf7c368a2c44ca8e33b28",
+    "lib/arm64-v8a/libopenxr_loader.so": "4893f7e8f1df2cbc0716418fe33c0b52867fcc7f02488b877ed46f42dbf4625f"
+  },
+  "tests": {
+    "node": {
+      "passed": 7,
+      "failed": 0
+    },
+    "m01SimulationSha256": "a4ce113a5b056c186ae94420c897d6909e64a4916dc7f89999923f48ca98e5ad",
+    "chromiumSwiftShader": {
+      "errors": [],
+      "score": "3",
+      "jumps": "5",
+      "status": "won",
+      "respawns": "0",
+      "bubbles": "6",
+      "tick": "290",
+      "medianMs": 6.7999999998137355,
+      "p95Ms": 2235.5
+    },
+    "timingNote": "Controlled ticks including synchronous GPU readbacks every eighth frame. Elapsed callback measurements do not represent interactive FPS. Earlier concurrent GPU processes exited during retries. The isolated rerun passed.",
+    "webxrFixture": {
+      "errors": [],
+      "xr": "simulated stereo, hidden session, pose loss, held input, exit and re-entry",
+      "score": "0",
+      "jumps": "0",
+      "status": "playing",
+      "respawns": "0",
+      "bubbles": "0",
+      "tick": "0"
+    },
+    "physicalWebXR": {
+      "Quest": "pending",
+      "PICO": "pending"
+    },
+    "desktopQuickJS": {
+      "platform": "Linux x64",
+      "startupSeconds": 7.991,
+      "winSecondsFromStart": 24.811864,
+      "tick": 290,
+      "stars": 3,
+      "jumps": 5,
+      "falls": 0,
+      "p50Ms": 54.23,
+      "p95Ms": 97.37,
+      "p99Ms": 119.99,
+      "tickBudgetMs": 16.67,
+      "realtimeQualified": false
+    },
+    "rustLowering": {
+      "input": "packaged assets/game.js as index.js",
+      "mode": "javascript",
+      "semanticParity": false,
+      "exports": 0
+    }
+  }
+}
