@@ -15,7 +15,7 @@ npm test
 npm start
 ```
 
-Open [localhost:8080](http://localhost:8080). The setup command fetches the exact engine commit recorded in [.agent/spine.json](.agent/spine.json) and links it into node_modules. After changing that pin repeat the clean install. The engine branch is under active development and its package version alone does not identify this build.
+Open [localhost:8080](http://localhost:8080). The setup command fetches the exact engine commit recorded in [.agent/spine.jsonl](.agent/spine.jsonl) and links it into node_modules. After changing that pin repeat the clean install. The engine branch is under active development and its package version alone does not identify this build.
 
 `npm run build` produces a self-contained dist/index.html and a DOM-free dist/simulation.js for host testing. Only the HTML is needed to play offline. Keep the game and its bundled dependencies private.
 
@@ -28,4 +28,4 @@ Open [localhost:8080](http://localhost:8080). The setup command fetches the exac
 
 ## Ownership
 
-The game owns its course, presentation and input mapping. NexusEngine owns tick state, jump buffering, platform motion, contact resolution, pickups, checkpoints and completion. Keep reusable fixes on the Engine development branch and verify them in this game before moving the pin. Experiments and the retired Kits repository are historical sources only. Read and update the project spine when continuing.
+The game owns its course, presentation and input mapping. NexusEngine owns tick state, jump buffering, platform motion, contact resolution, pickups, checkpoints and completion. Keep reusable fixes on the Engine development branch and verify them in this game before moving the pin. Experiments and the retired Kits repository are historical sources only. Begin with the first line of the project spine. Each line is a separate JSON record. Update related records together and preserve one source.engine pin.

@@ -7,7 +7,13 @@ import {
   realpathSync,
 } from "node:fs";
 import { resolve } from "node:path";
-const sha = JSON.parse(readFileSync(".agent/spine.json")).source.engine;
+const pins = readFileSync(".agent/spine.jsonl", "utf8")
+  .trimEnd()
+  .split(/\r?\n/)
+  .map((line) => JSON.parse(line).source?.engine)
+  .filter((pin) => pin !== undefined);
+if (pins.length !== 1) throw Error("Expected exactly one source.engine pin");
+const [sha] = pins;
 if (!/^[a-f0-9]{40}$/.test(sha)) throw Error("Expected a full engine SHA");
 const dir = resolve(".tmp", sha),
   dest = "node_modules/nexusengine";
