@@ -6,6 +6,10 @@ Guide Pip across six islands. Collect the three golden stars, touch the flag and
 
 Use **A/D** or **←/→** to move, **Space**, **W** or **↑** to jump, **P** to pause and **R** to restart. Click to make bubbles. Touch controls appear on coarse pointers. Drag to orbit, scroll to zoom and press C to restore the camera. Use Enter VR on a compatible secure origin.
 
+## M02 downloads
+
+Download the [Web and WebXR ZIP](builds/M02/Sky-Lagoon-Web-M02.zip), [Quest APK](builds/M02/Sky-Lagoon-Quest-M02.apk) or [PICO APK](builds/M02/Sky-Lagoon-PICO-M02.apk). Use the raw download button on GitHub. The APKs are signed diagnostic builds for headset testing.
+
 ## Build and play
 
 Use Node 24, npm, Git with read access to LuminaryLabs-Dev/NexusEngine and Python 3. From the repository root run
