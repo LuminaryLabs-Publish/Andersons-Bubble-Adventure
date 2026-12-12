@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,user-scalable=no"
+  />
+  <title>Bubbly • Sky Lagoon</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      touch-action: none;
+    }
+    body {
+      margin: 0;
+      background: #191443;
+      color: white;
+      display: grid;
+      place-content: center;
+      height: 100dvh;
+      overflow: hidden;
+      font: 700 14px system-ui;
+    }
+    main {
+      width: min(100vw, 177.7778dvh);
+      position: relative;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+    }
+    nav {
+      position: absolute;
+      bottom: 3%;
+      left: 3%;
+      right: 3%;
+      display: none;
+      gap: 2%;
+    }
+    button {
+      border: 2px solid white;
+      background: #28175caa;
+      color: white;
+      border-radius: 25px;
+      font: bold 17px system-ui;
+      min-width: 50px;
+      padding: 10px;
+    }
+    button:last-child {
+      margin-left: auto;
+    }
+    button:active {
+      background: #ed438b;
+    }
+    @media (pointer: coarse) {
+      nav {
+        display: flex;
+      }
+    }
+  </style>
+  <main>
+    <canvas
+      aria-label="Sky Lagoon. Collect three stars and enter the ring. Arrow keys or A and D to move, Space to jump, R to restart, P to pause."
+      width="1280"
+      height="720"
+    ></canvas>
+    <nav>
+      <button data-key="ArrowLeft">◀</button
+      ><button data-key="ArrowRight">▶</button
+      ><button data-key="KeyR">↺</button><button data-key="Space">Jump</button>
+    </nav>
+  </main>
+  <script>
+    /*board*/
+  </script>
+</html>
