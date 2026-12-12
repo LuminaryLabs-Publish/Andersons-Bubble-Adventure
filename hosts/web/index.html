@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Sky Lagoon · Bubbly</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      touch-action: none;
+    }
+    body {
+      margin: 0;
+      background: #372f81;
+      color: white;
+      font: 700 clamp(12px, 1.35vw, 18px) system-ui;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+    }
+    header,
+    footer,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.55em;
+    }
+    header,
+    footer {
+      position: fixed;
+      left: 2%;
+      right: 2%;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    header {
+      top: 3%;
+    }
+    footer {
+      bottom: 3%;
+    }
+    button,
+    a,
+    .pill {
+      background: #221654dd;
+      color: white;
+      border: 1px solid #ffffff5c;
+      border-radius: 2em;
+      box-shadow: 0 0.22em 0.55em #45297625;
+      padding: 0.63em 1.03em;
+      white-space: nowrap;
+    }
+    button,
+    a {
+      pointer-events: auto;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+    }
+    button:active,
+    a:hover,
+    button:hover {
+      background: #694cdf;
+    }
+    #stars {
+      font-size: 1.3em;
+      letter-spacing: 0.16em;
+      color: #ffda59;
+    }
+    #vr {
+      color: #231952;
+      background: #73fddd;
+    }
+    button[hidden],
+    .touch {
+      display: none;
+    }
+    #hint {
+      margin: auto;
+    }
+    #notice {
+      position: fixed;
+      top: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    #notice:empty {
+      display: none;
+    }
+    @media (pointer: coarse), (max-width: 720px) {
+      .touch {
+        display: flex;
+      }
+      .touch button {
+        font-size: 19px;
+      }
+      #hint {
+        display: none;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      header nav {
+        gap: 0.24em;
+      }
+      header button,
+      header a,
+      .pill {
+        padding: 0.46em 0.65em;
+      }
+    }
+  </style>
+  <canvas aria-label="Sky Lagoon 3D platformer"></canvas>
+  <header>
+    <nav>
+      <span class="pill">Sky Lagoon</span
+      ><span id="stars" class="pill">☆☆☆</span>
+    </nav>
+    <nav>
+      <button id="vr" hidden>Enter VR</button
+      ><button id="resetView">Center</button><button id="pause">Pause</button
+      ><button id="reset">Restart</button><a href="./2d.html">2D</a>
+    </nav>
+  </header>
+  <div class="pill" id="notice" role="status"></div>
+  <footer>
+    <nav class="touch">
+      <button data-key="ArrowLeft">◀</button
+      ><button data-key="ArrowRight">▶</button>
+    </nav>
+    <span class="pill" id="hint"
+      >← → Move　 Space Jump　 Drag Orbit　 Scroll Zoom</span
+    >
+    <nav class="touch"><button data-key="Space">Jump</button></nav>
+  </footer>
+  <script>
+    /*app*/
+  </script>
+</html>

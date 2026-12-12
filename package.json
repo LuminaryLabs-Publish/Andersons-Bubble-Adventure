@@ -6,10 +6,13 @@
     "build": "node tools/build.js",
     "test": "node --test tests/*.test.js",
     "start": "npm run build && python3 -m http.server 8080 -d dist",
-    "setup": "node tools/engine.js"
+    "setup": "node tools/engine.js",
+    "android": "bash tools/compile.sh && node tools/android.js"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "prettier": "3.6.2"
+    "gl-matrix": "3.4.4",
+    "prettier": "3.6.2",
+    "three": "0.180.0"
   }
 }

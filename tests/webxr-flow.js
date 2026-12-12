@@ -1,0 +1,26 @@
+await new Promise(r=>setTimeout(r,0))
+const vr=document.querySelector('#vr')
+check(!vr.hidden,'enter available')
+await vr.onclick()
+check(vr.textContent==='Exit VR','entered')
+const frameAt=ms=>xrTick(ms,fakeFrame)
+frameAt(0)
+hand.gamepad.buttons[0].value=1
+hand.gamepad.buttons[5].value=1
+frameAt(17)
+frameAt(34)
+check(viewsDrawn===6,'two views per frame')
+testSession.visibilityState='hidden';frameAt(1000)
+check(viewsDrawn===6,'hidden session paused')
+testSession.visibilityState='visible'
+fakeFrame.getPose=()=>null;frameAt(1020)
+await testSession.end()
+advance()
+check(+d.jumps===1&&+d.tick===2,'one jump, one tick stream')
+check(+d.bubbles===18,'one burst plus jump effects '+d.bubbles)
+await vr.onclick()
+frameAt(1040)
+await testSession.end()
+check(vr.textContent==='Enter VR','session restored')
+down('KeyR');advance()
+report.xr='simulated stereo, hidden session, pose loss, held input, exit and re-entry'

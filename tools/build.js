@@ -16,7 +16,8 @@ async function bundle(entry, globalName) {
 const board = await bundle("hosts/browser/main.js");
 const html = readFileSync("hosts/browser/index.html", "utf8");
 writeFileSync(
-  "dist/index.html",
+  "dist/2d.html",
   html.replace("/*board*/", () => board.replaceAll("</script", "<\\/script")),
 );
 writeFileSync("dist/simulation.js", await bundle("src/game.js", "Bubbly"));
+await import("./web.js")

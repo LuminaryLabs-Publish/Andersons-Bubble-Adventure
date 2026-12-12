@@ -3,11 +3,13 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import shutil, subprocess, tempfile, time, json
-root=Path('.tmp/frames')
+import sys
+spatial='--3d' in sys.argv
+root=Path('.tmp/frames3d' if spatial else '.tmp/frames')
 root.mkdir(parents=True,exist_ok=True)
 result={}
-page=Path('dist/index.html').read_text()
-if Path('.tmp/reference.html').exists(): page=page.replace('<main>', '<body data-legacy="yes"><main>')
+page=Path('dist/index.html' if spatial else 'dist/2d.html').read_text()
+if not spatial and Path('.tmp/reference.html').exists(): page=page.replace('<main>', '<body data-legacy="yes"><main>')
 pre="""<script>
 let tick, errors=[]
 window.onerror=(msg,url,line,col)=>errors.push([msg,line,col])
@@ -26,7 +28,8 @@ try{
  const check=(x,msg)=>{if(!x)throw Error(msg)}
  advance()
  check(d.status==='playing','boot')
- c.dispatchEvent(new PointerEvent('pointerdown',{clientX:180,clientY:200}))
+ if(c.getContext('2d'))c.dispatchEvent(new PointerEvent('pointerdown',{clientX:180,clientY:200}))
+ else {c.setPointerCapture=()=>{};for(const ev of ['pointerdown','pointerup'])c.dispatchEvent(new PointerEvent(ev,{clientX:innerWidth/2,clientY:innerHeight/2}))}
  advance();check(+d.bubbles===12,'pointer burst')
  down('KeyP');advance();check(d.status==='paused','pause')
  down('KeyP');down('KeyR');advance()
@@ -70,13 +73,19 @@ class Handler(BaseHTTPRequestHandler):
   elif self.path=='/legacy': Path('.tmp/legacy.png').write_bytes(data)
   elif self.path[1:].isdigit(): (root/(self.path[1:]+'.jpg')).write_bytes(data)
   self.send_response(204);self.end_headers()
+if spatial:
+ post=post.replace('i%2===0','[0,44,106,152,184,222,272,310].includes(i)').replace('tick(t);', 'tick(t); if(Math.round(t*0.06)%8===0){const gl=c.getContext("webgl2");gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))}')
+if '--xr' in sys.argv:
+ pre=pre.replace('</script>',Path('tests/webxr-fixture.js').read_text()+'</script>')
+ post=post.replace("check(d.status==='playing','boot')", "check(d.status==='playing','boot')\n"+Path('tests/webxr-flow.js').read_text())
+ post=post[:post.index(" if(c.getContext('2d'))")]+" Object.assign(report,d)\n"+post[post.index("}catch(e)"):]
 with HTTPServer(('127.0.0.1',0),Handler) as server,tempfile.TemporaryDirectory() as profile:
  server.timeout=1
- browser=subprocess.Popen([os.environ.get('CHROMIUM',shutil.which('chromium')),'--headless',*(['--no-sandbox'] if os.getenv('ISOLATED_SANDBOX')=='1' else []),'--disable-dev-shm-usage','--disable-background-networking','--user-data-dir='+profile,'http://127.0.0.1:%d/'%server.server_port],stderr=None)
+ browser=subprocess.Popen([os.environ.get('CHROMIUM',shutil.which('chromium')),'--headless','--window-size=540,340','--enable-unsafe-swiftshader','--use-angle=swiftshader',*(['--no-sandbox'] if os.getenv('ISOLATED_SANDBOX')=='1' else []),'--disable-dev-shm-usage','--disable-background-networking','--user-data-dir='+profile,'http://127.0.0.1:%d/'%server.server_port],stderr=None)
  try:
-  limit=time.time()+120
+  limit=time.time()+600
   while not result and time.time()<limit and browser.poll() is None:server.handle_request()
  finally:
   browser.terminate();browser.wait()
  print(result)
- assert result and not result['errors'] and result['status']=='won'
+ assert result and not result['errors'] and result['status']==('playing' if '--xr' in sys.argv else 'won')
