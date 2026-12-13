@@ -1,5 +1,11 @@
 # Sky Lagoon performance check
 
+## 2026-12-13 Engine cutover
+
+The current preview uses Engine `2f262169adb5c061041c829d9134a2802a7c33d9`. Three standalone Linux QuickJS worker runs completed the classic course with three stars and no falls. Run medians were 5.13, 5.12 and 5.10 ms. The p95 values were 19.22, 19.94 and 21.52 ms. Both budgets remain open. The launch, campaign and simulated WebXR checks do not establish headset performance. The measurements below describe the previous preview.
+
+## Earlier measurements
+
 **M03 remains open.** The 4 ms median and 8 ms p95 targets were missed. Hold full content production until representative gameplay sustains the budget. These timings cover the classic diagnostic route on Linux x64 with QuickJS. Every run finished at tick 290 with three stars, five jumps and zero falls.
 
 | Worker | First output (s) | p50 (ms) | p95 (ms) | p99 (ms) | Finish (s) |

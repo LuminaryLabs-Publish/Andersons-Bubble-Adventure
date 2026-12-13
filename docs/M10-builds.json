@@ -1,18 +1,18 @@
 {
-  "source": "17fd28ee60e724fc4aef23502c4599c9671ecb14",
-  "engine": "b46bbca183fa70f201fba36fa4029041dc881a58",
+  "source": "77aa387fdc9a75773667c63e080fd9ebedb87fe6",
+  "engine": "2f262169adb5c061041c829d9134a2802a7c33d9",
   "status": "campaign prototype, hardware acceptance pending",
   "android": {
     "Quest": {
       "status": "package-proven",
-      "apkIntegrity": "8b61992cbd9012636c624f917c2a8d827dbea2d4ce2b6cbc4b8adaebc5c5be3a",
+      "apkIntegrity": "258e45ad6bcfae7b4cf61af82526abe143186de18dda5dc673d7f479b7f51bbd",
       "certificate": "Signer #1 certificate SHA-256 digest: d16c881f7ae76c6b233424eb1e132b1d2d15d1d4f05f2fe37e5c83f3aaf659b6",
       "id": "dev.luminarylabs.bubbly.campaign.quest",
       "hardware": false
     },
     "PICO": {
       "status": "package-proven",
-      "apkIntegrity": "c45b683284cb57738a963acdba9b2df718ad94866f3a9ecc7132b74348a2336d",
+      "apkIntegrity": "1aae23d97b39d6f9443d29a781f78b3ac682d32e0b47e6c4b02abb93f178edc6",
       "certificate": "Signer #1 certificate SHA-256 digest: d16c881f7ae76c6b233424eb1e132b1d2d15d1d4f05f2fe37e5c83f3aaf659b6",
       "id": "dev.luminarylabs.bubbly.campaign.pico",
       "hardware": false
@@ -22,43 +22,43 @@
   "versionName": "0.10.0",
   "artifacts": {
     "Sky-Lagoon-PICO-M10.apk": {
-      "sha256": "c45b683284cb57738a963acdba9b2df718ad94866f3a9ecc7132b74348a2336d",
-      "bytes": 1610707,
+      "sha256": "1aae23d97b39d6f9443d29a781f78b3ac682d32e0b47e6c4b02abb93f178edc6",
+      "bytes": 1627091,
       "payloadSHA256": {
         "assets/board.frag": "52c6ed1423cfe6a0319a63bec2099701342b0b15e46f8aec57d0a15fa2333b43",
         "assets/board.vert": "f60ccf5d5c665128fed77a38238165216d48f6ee57059a558fd8c1c08680def4",
-        "assets/game.js": "e67ad723bf2ec0dd999d04866353beaccfe28695bb697295797108b32bfcc529",
+        "assets/game.js": "44147aaf7895fd6a14d6b68bed072f4d04ab174a168ca7ca7274330c4fe14c87",
         "assets/licenses.txt": "fba92ae612a6b7c62cf78adca6cbef43fa7ef43d7c88c69c202a62a1cc80a747",
         "assets/mesh.bin": "44d9c1b7a98c331fdbccf7ac3e83d13140d729c02a755fdf2cd55d34aa6aa7dc",
         "assets/profile.txt": "258c630ffd13cc723da4774e87d5659413be2f1e155eb1de92dbe6d5d699faef",
         "assets/start.bin": "2c9ae93a32a068f4e4b849da58c4f772cfc96df59754e638ded8f72a8f195a81",
         "lib/arm64-v8a/libopenxr_loader.so": "4893f7e8f1df2cbc0716418fe33c0b52867fcc7f02488b877ed46f42dbf4625f",
-        "lib/arm64-v8a/liblagoon.so": "61115f01d61f863a3ef63e31469ca939650b9bc5562c99a68ff1dd45f616f70f"
+        "lib/arm64-v8a/liblagoon.so": "8299aaf4143dae6db96656bafac7d02e7842d913be58ccaacdaf5b21207c5b88"
       }
     },
     "Sky-Lagoon-Quest-M10.apk": {
-      "sha256": "8b61992cbd9012636c624f917c2a8d827dbea2d4ce2b6cbc4b8adaebc5c5be3a",
-      "bytes": 1610707,
+      "sha256": "258e45ad6bcfae7b4cf61af82526abe143186de18dda5dc673d7f479b7f51bbd",
+      "bytes": 1627091,
       "payloadSHA256": {
         "assets/board.frag": "52c6ed1423cfe6a0319a63bec2099701342b0b15e46f8aec57d0a15fa2333b43",
         "assets/board.vert": "f60ccf5d5c665128fed77a38238165216d48f6ee57059a558fd8c1c08680def4",
-        "assets/game.js": "e67ad723bf2ec0dd999d04866353beaccfe28695bb697295797108b32bfcc529",
+        "assets/game.js": "44147aaf7895fd6a14d6b68bed072f4d04ab174a168ca7ca7274330c4fe14c87",
         "assets/licenses.txt": "fba92ae612a6b7c62cf78adca6cbef43fa7ef43d7c88c69c202a62a1cc80a747",
         "assets/mesh.bin": "44d9c1b7a98c331fdbccf7ac3e83d13140d729c02a755fdf2cd55d34aa6aa7dc",
         "assets/profile.txt": "d10eac00e3e3136487ddcac831702420458bd8fce45c08e5336ce84192667927",
         "assets/start.bin": "2c9ae93a32a068f4e4b849da58c4f772cfc96df59754e638ded8f72a8f195a81",
         "lib/arm64-v8a/libopenxr_loader.so": "4893f7e8f1df2cbc0716418fe33c0b52867fcc7f02488b877ed46f42dbf4625f",
-        "lib/arm64-v8a/liblagoon.so": "61115f01d61f863a3ef63e31469ca939650b9bc5562c99a68ff1dd45f616f70f"
+        "lib/arm64-v8a/liblagoon.so": "8299aaf4143dae6db96656bafac7d02e7842d913be58ccaacdaf5b21207c5b88"
       }
     },
     "Sky-Lagoon-Web-M10.zip": {
-      "sha256": "8e94269187b5c88303e0c69bc9ba23e05c6fc8379554f9df14dec93997b00128",
-      "bytes": 534715,
+      "sha256": "245fbf2919b629102e8b0fae41d7900065b1c8b0fccb37abd65376a6a83de8e5",
+      "bytes": 565607,
       "payloadSHA256": {
-        "index.html": "97b590a8f9dc296792eee67a9eaa97ec764293562d3b95a7ad8f774b7b4f5135",
-        "2d.html": "0ec9003ca1b8a6780975a57395e76ed924c11f6e5ca3a5449e62f43ac0be3818",
+        "index.html": "6641300ee721bd9c46b835c01c2d997c8d91c06af95f4b2fb9aeb1d6a59ddcec",
+        "2d.html": "a58b954cab717475a169812a1363db8e520749a9742e03cd7901bc6d83202aba",
         "NOTICE.txt": "bc7d4d05be3502443289156af1b05c4a727448d87a7913b9091a7b810613f649",
-        "nexusengine-build-diagnostics.json": "effb02da609a6d9873ad97c107f5d169dee3f7d84954cb6a1e19fc451575695b"
+        "nexusengine-build-diagnostics.json": "62220f2fc23d70d6619798d64895d4edbba484d5c727f61cea03547fa2d53b58"
       }
     }
   }
