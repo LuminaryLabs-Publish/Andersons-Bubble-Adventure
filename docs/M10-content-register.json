@@ -1,0 +1,1707 @@
+{
+  "status": "Procedural prototype. Planned behaviors and required motions are design targets. Production model and clip review pending for every actor.",
+  "requiredSlots": 320,
+  "productionSlotsAccepted": 0,
+  "courseCount": 10,
+  "levels": [
+    {
+      "number": 1,
+      "name": "Sky Lagoon",
+      "tip": "Jump past the boots. Ride the orange shuttle.",
+      "cap": 5632956,
+      "rock": 8410317,
+      "accent": 16750284,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.4,
+          1.5,
+          5.4
+        ],
+        [
+          12.8,
+          2,
+          5.4
+        ],
+        [
+          19.200000000000003,
+          2.5,
+          5
+        ],
+        [
+          25.6,
+          2.5,
+          5.4
+        ],
+        [
+          32,
+          2.5,
+          5.4
+        ],
+        [
+          38.400000000000006,
+          2,
+          5.4
+        ],
+        [
+          44.800000000000004,
+          1.5,
+          5.4
+        ],
+        [
+          51.2,
+          2,
+          5.4
+        ],
+        [
+          57.6,
+          1.5,
+          5.4
+        ],
+        [
+          64,
+          1.5,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.5,
+          2.75
+        ],
+        [
+          34.7,
+          3.25
+        ],
+        [
+          60.300000000000004,
+          2.25
+        ]
+      ],
+      "boss": false,
+      "actors": [
+        {
+          "id": 1,
+          "deck": 1,
+          "x": 10.42,
+          "top": 1.5,
+          "name": "Dewdrop",
+          "plannedBehavior": "Ground patrol",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 2,
+          "deck": 3,
+          "x": 23.220000000000002,
+          "top": 2.5,
+          "name": "Tucksnail",
+          "plannedBehavior": "Temporary crossing",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 3,
+          "deck": 6,
+          "x": 42.42,
+          "top": 2,
+          "name": "Puffcap",
+          "plannedBehavior": "Bounce platform",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 4,
+          "deck": 8,
+          "x": 55.22,
+          "top": 2,
+          "name": "Loopfin",
+          "plannedBehavior": "Flying obstacle",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 5,
+          "deck": 10,
+          "x": 69,
+          "top": 1.5,
+          "name": "Bellwing",
+          "plannedBehavior": "Targeted dive",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        }
+      ],
+      "checkpoint": 27.6,
+      "finish": 76
+    },
+    {
+      "number": 2,
+      "name": "Tidepool Terrace",
+      "tip": "Cross between tides. Drain both shells.",
+      "cap": 5963743,
+      "rock": 2649036,
+      "accent": 16742759,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.2,
+          1,
+          5.4
+        ],
+        [
+          12.4,
+          1.5,
+          5.4
+        ],
+        [
+          18.6,
+          2,
+          5
+        ],
+        [
+          24.8,
+          1.5,
+          5.4
+        ],
+        [
+          31,
+          1,
+          5.4
+        ],
+        [
+          37.2,
+          1.5,
+          5.4
+        ],
+        [
+          43.4,
+          2,
+          5.4
+        ],
+        [
+          49.6,
+          2.5,
+          5.4
+        ],
+        [
+          55.800000000000004,
+          2,
+          5.4
+        ],
+        [
+          62,
+          1.5,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.100000000000001,
+          2.25
+        ],
+        [
+          33.7,
+          1.75
+        ],
+        [
+          58.50000000000001,
+          2.75
+        ]
+      ],
+      "boss": true,
+      "actors": [
+        {
+          "id": 6,
+          "deck": 1,
+          "x": 10.219999999999999,
+          "top": 1,
+          "name": "Skittercup",
+          "plannedBehavior": "Reversing patrol",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 7,
+          "deck": 3,
+          "x": 22.62,
+          "top": 2,
+          "name": "Spoutling",
+          "plannedBehavior": "Water jets",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 8,
+          "deck": 6,
+          "x": 41.22,
+          "top": 1.5,
+          "name": "Clambed",
+          "plannedBehavior": "Opening shell bridges",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 9,
+          "deck": 8,
+          "x": 53.620000000000005,
+          "top": 2.5,
+          "name": "Foamherd",
+          "plannedBehavior": "Rolling bubble hazards",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 10,
+          "deck": 10,
+          "x": 67,
+          "top": 1.5,
+          "name": "Baron Barnacle",
+          "plannedBehavior": "Flooding boss encounter",
+          "guardianPads": [
+            0,
+            2
+          ],
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal",
+            "entrance",
+            "transition",
+            "exposed",
+            "resolution"
+          ]
+        }
+      ],
+      "checkpoint": 26.8,
+      "finish": 74
+    },
+    {
+      "number": 3,
+      "name": "Kitewind Orchard",
+      "tip": "Follow the wind. Shelter behind the fruit.",
+      "cap": 13302630,
+      "rock": 4561259,
+      "accent": 16745554,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.5,
+          1.5,
+          5.4
+        ],
+        [
+          13,
+          2,
+          5.4
+        ],
+        [
+          19.5,
+          2.5,
+          5
+        ],
+        [
+          26,
+          3,
+          5.4
+        ],
+        [
+          32.5,
+          2.5,
+          5.4
+        ],
+        [
+          39,
+          2,
+          5.4
+        ],
+        [
+          45.5,
+          1.5,
+          5.4
+        ],
+        [
+          52,
+          1,
+          5.4
+        ],
+        [
+          58.5,
+          1.5,
+          5.4
+        ],
+        [
+          65,
+          2,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.7,
+          2.75
+        ],
+        [
+          35.2,
+          3.25
+        ],
+        [
+          61.2,
+          2.25
+        ]
+      ],
+      "boss": false,
+      "actors": [
+        {
+          "id": 11,
+          "deck": 1,
+          "x": 10.52,
+          "top": 1.5,
+          "name": "Whistlepear",
+          "plannedBehavior": "Horizontal gusts",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 12,
+          "deck": 3,
+          "x": 23.52,
+          "top": 2.5,
+          "name": "Dandelift",
+          "plannedBehavior": "Temporary vertical transport",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 13,
+          "deck": 6,
+          "x": 43.019999999999996,
+          "top": 2,
+          "name": "Kitecat",
+          "plannedBehavior": "Pendulum movement",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 14,
+          "deck": 8,
+          "x": 56.019999999999996,
+          "top": 1,
+          "name": "Needlebeak",
+          "plannedBehavior": "Altitude-based pursuit",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 15,
+          "deck": 10,
+          "x": 70,
+          "top": 2,
+          "name": "Millmole",
+          "plannedBehavior": "Rotating machinery",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        }
+      ],
+      "checkpoint": 28,
+      "finish": 77
+    },
+    {
+      "number": 4,
+      "name": "Jellybell Grove",
+      "tip": "Bounce on pink caps. Play the glowing bells.",
+      "cap": 16747479,
+      "rock": 10962621,
+      "accent": 16769153,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.25,
+          2,
+          5.4
+        ],
+        [
+          12.5,
+          2.5,
+          5.4
+        ],
+        [
+          18.75,
+          2,
+          5
+        ],
+        [
+          25,
+          1.5,
+          5.4
+        ],
+        [
+          31.25,
+          2,
+          5.4
+        ],
+        [
+          37.5,
+          2.5,
+          5.4
+        ],
+        [
+          43.75,
+          3,
+          5.4
+        ],
+        [
+          50,
+          2.5,
+          5.4
+        ],
+        [
+          56.25,
+          2,
+          5.4
+        ],
+        [
+          62.5,
+          1.5,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.2,
+          3.25
+        ],
+        [
+          33.95,
+          2.75
+        ],
+        [
+          58.95,
+          2.75
+        ]
+      ],
+      "boss": true,
+      "actors": [
+        {
+          "id": 16,
+          "deck": 1,
+          "x": 10.27,
+          "top": 2,
+          "name": "Jigglebud",
+          "plannedBehavior": "Rhythmic hopping",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 17,
+          "deck": 3,
+          "x": 22.77,
+          "top": 2,
+          "name": "Velvet Coil",
+          "plannedBehavior": "Progressive launching",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 18,
+          "deck": 6,
+          "x": 41.519999999999996,
+          "top": 2.5,
+          "name": "Chimebat",
+          "plannedBehavior": "Ground pulses",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 19,
+          "deck": 8,
+          "x": 54.019999999999996,
+          "top": 2.5,
+          "name": "Taffy Twin",
+          "plannedBehavior": "Elastic barriers",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 20,
+          "deck": 10,
+          "x": 67.5,
+          "top": 1.5,
+          "name": "Maestra Mallow",
+          "plannedBehavior": "Musical sequence boss",
+          "guardianPads": [
+            1,
+            0,
+            2
+          ],
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal",
+            "entrance",
+            "transition",
+            "exposed",
+            "resolution"
+          ]
+        }
+      ],
+      "checkpoint": 27,
+      "finish": 74.5
+    },
+    {
+      "number": 5,
+      "name": "Prism Caverns",
+      "tip": "Follow the lit crystals. Avoid your echo.",
+      "cap": 8186111,
+      "rock": 5256618,
+      "accent": 15045631,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.55,
+          2,
+          5.4
+        ],
+        [
+          13.1,
+          1.5,
+          5.4
+        ],
+        [
+          19.65,
+          1,
+          5
+        ],
+        [
+          26.2,
+          1.5,
+          5.4
+        ],
+        [
+          32.75,
+          2,
+          5.4
+        ],
+        [
+          39.3,
+          2.5,
+          5.4
+        ],
+        [
+          45.85,
+          3,
+          5.4
+        ],
+        [
+          52.4,
+          2.5,
+          5.4
+        ],
+        [
+          58.949999999999996,
+          3,
+          5.4
+        ],
+        [
+          65.5,
+          2,
+          14
+        ],
+        [
+          28.2,
+          4,
+          3
+        ],
+        [
+          32.75,
+          4.6,
+          3.5
+        ],
+        [
+          39.3,
+          5,
+          3
+        ]
+      ],
+      "pearls": [
+        [
+          15.8,
+          2.25
+        ],
+        [
+          35.45,
+          2.75
+        ],
+        [
+          61.65,
+          3.75
+        ]
+      ],
+      "boss": false,
+      "actors": [
+        {
+          "id": 21,
+          "deck": 1,
+          "x": 10.57,
+          "top": 2,
+          "name": "Glint Gecko",
+          "plannedBehavior": "Wall traversal",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 22,
+          "deck": 3,
+          "x": 23.669999999999998,
+          "top": 1,
+          "name": "Facet Crab",
+          "plannedBehavior": "Transforming ramps",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 23,
+          "deck": 6,
+          "x": 43.31999999999999,
+          "top": 2.5,
+          "name": "Mirror Mink",
+          "plannedBehavior": "Mirrored movement",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 24,
+          "deck": 8,
+          "x": 56.42,
+          "top": 2.5,
+          "name": "Echo Pebble",
+          "plannedBehavior": "Delayed landing",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 25,
+          "deck": 10,
+          "x": 70.5,
+          "top": 2,
+          "name": "Lantern Eel",
+          "plannedBehavior": "Temporary bridges",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        }
+      ],
+      "checkpoint": 28.2,
+      "finish": 77.5
+    },
+    {
+      "number": 6,
+      "name": "Clockwork Canopy",
+      "tip": "Wait for the gears. Step on the brakes.",
+      "cap": 16763476,
+      "rock": 9650531,
+      "accent": 7862252,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.4,
+          1.5,
+          5.4
+        ],
+        [
+          12.8,
+          2,
+          5.4
+        ],
+        [
+          19.200000000000003,
+          2.5,
+          5
+        ],
+        [
+          25.6,
+          2,
+          5.4
+        ],
+        [
+          32,
+          1.5,
+          5.4
+        ],
+        [
+          38.400000000000006,
+          1,
+          5.4
+        ],
+        [
+          44.800000000000004,
+          1.5,
+          5.4
+        ],
+        [
+          51.2,
+          2,
+          5.4
+        ],
+        [
+          57.6,
+          2.5,
+          5.4
+        ],
+        [
+          64,
+          3,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.5,
+          2.75
+        ],
+        [
+          34.7,
+          2.25
+        ],
+        [
+          60.300000000000004,
+          3.25
+        ]
+      ],
+      "boss": true,
+      "actors": [
+        {
+          "id": 26,
+          "deck": 1,
+          "x": 10.42,
+          "top": 1.5,
+          "name": "Coglet",
+          "plannedBehavior": "Rolling gears",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 27,
+          "deck": 3,
+          "x": 23.220000000000002,
+          "top": 2.5,
+          "name": "Piston Pup",
+          "plannedBehavior": "Platform launching",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 28,
+          "deck": 6,
+          "x": 42.42,
+          "top": 1,
+          "name": "Ticktock Owl",
+          "plannedBehavior": "Platform interruption",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 29,
+          "deck": 8,
+          "x": 55.22,
+          "top": 2,
+          "name": "Bobbin Spider",
+          "plannedBehavior": "Moving curtains",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 30,
+          "deck": 10,
+          "x": 69,
+          "top": 3,
+          "name": "Keeper Cogsworth",
+          "plannedBehavior": "Rotating mechanical arena",
+          "guardianPads": [
+            2,
+            1,
+            0
+          ],
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal",
+            "entrance",
+            "transition",
+            "exposed",
+            "resolution"
+          ]
+        }
+      ],
+      "checkpoint": 27.6,
+      "finish": 76
+    },
+    {
+      "number": 7,
+      "name": "Frostfoam Peaks",
+      "tip": "Brake early. Use snow to slow down.",
+      "cap": 14876671,
+      "rock": 6391767,
+      "accent": 9368831,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.35,
+          2,
+          5.4
+        ],
+        [
+          12.7,
+          2.5,
+          5.4
+        ],
+        [
+          19.049999999999997,
+          3,
+          5
+        ],
+        [
+          25.4,
+          2.5,
+          5.4
+        ],
+        [
+          31.75,
+          2,
+          5.4
+        ],
+        [
+          38.099999999999994,
+          2.5,
+          5.4
+        ],
+        [
+          44.449999999999996,
+          3,
+          5.4
+        ],
+        [
+          50.8,
+          2,
+          5.4
+        ],
+        [
+          57.15,
+          1.5,
+          5.4
+        ],
+        [
+          63.5,
+          1,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.399999999999999,
+          3.25
+        ],
+        [
+          34.45,
+          2.75
+        ],
+        [
+          59.85,
+          2.25
+        ]
+      ],
+      "boss": false,
+      "actors": [
+        {
+          "id": 31,
+          "deck": 1,
+          "x": 10.37,
+          "top": 2,
+          "name": "Sledslug",
+          "plannedBehavior": "Downhill sliding",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 32,
+          "deck": 3,
+          "x": 23.069999999999997,
+          "top": 3,
+          "name": "Rime Ram",
+          "plannedBehavior": "Charging",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 33,
+          "deck": 6,
+          "x": 42.11999999999999,
+          "top": 2.5,
+          "name": "Flurry Finch",
+          "plannedBehavior": "Temporary grip surfaces",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 34,
+          "deck": 8,
+          "x": 54.81999999999999,
+          "top": 2,
+          "name": "Icicle Imp",
+          "plannedBehavior": "Falling platforms",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 35,
+          "deck": 10,
+          "x": 68.5,
+          "top": 1,
+          "name": "Thaw Seal",
+          "plannedBehavior": "Melting ice",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        }
+      ],
+      "checkpoint": 27.4,
+      "finish": 75.5
+    },
+    {
+      "number": 8,
+      "name": "Moonlit Marsh",
+      "tip": "Watch the shadows. Light three beacons.",
+      "cap": 9304231,
+      "rock": 4338291,
+      "accent": 16506462,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.5,
+          1.5,
+          5.4
+        ],
+        [
+          13,
+          2,
+          5.4
+        ],
+        [
+          19.5,
+          1.5,
+          5
+        ],
+        [
+          26,
+          1,
+          5.4
+        ],
+        [
+          32.5,
+          1.5,
+          5.4
+        ],
+        [
+          39,
+          2,
+          5.4
+        ],
+        [
+          45.5,
+          2.5,
+          5.4
+        ],
+        [
+          52,
+          2,
+          5.4
+        ],
+        [
+          58.5,
+          1.5,
+          5.4
+        ],
+        [
+          65,
+          1,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.7,
+          2.75
+        ],
+        [
+          35.2,
+          2.25
+        ],
+        [
+          61.2,
+          2.25
+        ]
+      ],
+      "boss": true,
+      "actors": [
+        {
+          "id": 36,
+          "deck": 1,
+          "x": 10.52,
+          "top": 1.5,
+          "name": "Wick Wisp",
+          "plannedBehavior": "Sinking platforms",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 37,
+          "deck": 3,
+          "x": 23.52,
+          "top": 1.5,
+          "name": "Veil Frog",
+          "plannedBehavior": "Camouflaged jumping",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 38,
+          "deck": 6,
+          "x": 43.019999999999996,
+          "top": 2,
+          "name": "Searchlight Snail",
+          "plannedBehavior": "Platform illumination",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 39,
+          "deck": 8,
+          "x": 56.019999999999996,
+          "top": 2,
+          "name": "Shade Hare",
+          "plannedBehavior": "Movement echoes",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 40,
+          "deck": 10,
+          "x": 70,
+          "top": 1,
+          "name": "Luna Lantern",
+          "plannedBehavior": "Light and shadow sequences",
+          "guardianPads": [
+            1,
+            2,
+            0
+          ],
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal",
+            "entrance",
+            "transition",
+            "exposed",
+            "resolution"
+          ]
+        }
+      ],
+      "checkpoint": 28,
+      "finish": 77
+    },
+    {
+      "number": 9,
+      "name": "Thunderstep Spires",
+      "tip": "Wait out the sparks. Jump the shockwaves.",
+      "cap": 16768882,
+      "rock": 4607384,
+      "accent": 10006527,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.6,
+          1.5,
+          5.4
+        ],
+        [
+          13.2,
+          2,
+          5.4
+        ],
+        [
+          19.799999999999997,
+          2.5,
+          5
+        ],
+        [
+          26.4,
+          3,
+          5.4
+        ],
+        [
+          33,
+          2.5,
+          5.4
+        ],
+        [
+          39.599999999999994,
+          2,
+          5.4
+        ],
+        [
+          46.199999999999996,
+          2.5,
+          5.4
+        ],
+        [
+          52.8,
+          3,
+          5.4
+        ],
+        [
+          59.4,
+          2.5,
+          5.4
+        ],
+        [
+          66,
+          3,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.899999999999999,
+          2.75
+        ],
+        [
+          35.7,
+          3.25
+        ],
+        [
+          62.1,
+          3.25
+        ]
+      ],
+      "boss": false,
+      "actors": [
+        {
+          "id": 41,
+          "deck": 1,
+          "x": 10.62,
+          "top": 1.5,
+          "name": "Static Stoat",
+          "plannedBehavior": "Temporary charged trails",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 42,
+          "deck": 3,
+          "x": 23.819999999999997,
+          "top": 2.5,
+          "name": "Thunder Toad",
+          "plannedBehavior": "Successive ground waves",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 43,
+          "deck": 6,
+          "x": 43.61999999999999,
+          "top": 2,
+          "name": "Gale Gull",
+          "plannedBehavior": "Wind disruption",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 44,
+          "deck": 8,
+          "x": 56.81999999999999,
+          "top": 3,
+          "name": "Cable Clinger",
+          "plannedBehavior": "Tilting platforms",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 45,
+          "deck": 10,
+          "x": 71,
+          "top": 3,
+          "name": "Nimbus Yak",
+          "plannedBehavior": "Moving cloud barriers",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        }
+      ],
+      "checkpoint": 28.4,
+      "finish": 78
+    },
+    {
+      "number": 10,
+      "name": "Rainbow Crown",
+      "tip": "Unlock the tide, bell and clock in order.",
+      "cap": 16761947,
+      "rock": 7687884,
+      "accent": 16754392,
+      "shelves": [
+        [
+          0,
+          1,
+          5.4
+        ],
+        [
+          6.45,
+          2,
+          5.4
+        ],
+        [
+          12.9,
+          2.5,
+          5.4
+        ],
+        [
+          19.35,
+          2,
+          5
+        ],
+        [
+          25.8,
+          1.5,
+          5.4
+        ],
+        [
+          32.25,
+          2,
+          5.4
+        ],
+        [
+          38.7,
+          2.5,
+          5.4
+        ],
+        [
+          45.15,
+          3,
+          5.4
+        ],
+        [
+          51.6,
+          2.5,
+          5.4
+        ],
+        [
+          58.050000000000004,
+          3,
+          5.4
+        ],
+        [
+          64.5,
+          2.5,
+          14
+        ]
+      ],
+      "pearls": [
+        [
+          15.600000000000001,
+          3.25
+        ],
+        [
+          34.95,
+          2.75
+        ],
+        [
+          60.75000000000001,
+          3.75
+        ]
+      ],
+      "boss": true,
+      "actors": [
+        {
+          "id": 46,
+          "deck": 1,
+          "x": 10.469999999999999,
+          "top": 2,
+          "name": "Spectrum Beetle",
+          "plannedBehavior": "Platform transformations",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 47,
+          "deck": 3,
+          "x": 23.37,
+          "top": 2,
+          "name": "Orbit Otter",
+          "plannedBehavior": "Rotating transportation",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 48,
+          "deck": 6,
+          "x": 42.72,
+          "top": 2.5,
+          "name": "Prism Weaver",
+          "plannedBehavior": "Dynamic bridge construction",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 49,
+          "deck": 8,
+          "x": 55.620000000000005,
+          "top": 2.5,
+          "name": "Afterglow Fox",
+          "plannedBehavior": "Recorded movement replay",
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal"
+          ]
+        },
+        {
+          "id": 50,
+          "deck": 10,
+          "x": 69.5,
+          "top": 2.5,
+          "name": "Crownkeeper Sol",
+          "plannedBehavior": "Multi-phase final encounter",
+          "guardianPads": [
+            0,
+            2,
+            1
+          ],
+          "requiredMotions": [
+            "spawn",
+            "locomotion",
+            "warning",
+            "primary",
+            "recovery",
+            "withdrawal",
+            "entrance",
+            "transition",
+            "exposed",
+            "resolution"
+          ]
+        }
+      ],
+      "checkpoint": 27.8,
+      "finish": 76.5
+    }
+  ]
+}

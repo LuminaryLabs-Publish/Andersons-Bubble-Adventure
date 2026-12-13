@@ -1,3 +1,4 @@
+import { writeFileSync } from "node:fs";
 import { campaign, readSave, nodeAt } from "../src/campaign.js";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -5,7 +6,10 @@ import { courses } from "../src/courses.js";
 import { padX } from "../src/encounters.js";
 test("clear all ten islands with ordinary movement, reload after each and restore the rainbow", () => {
   let save = null;
+  const routes = [];
   for (const c of courses) {
+    const route = [];
+    routes.push(route);
     const app = campaign(save, (s) => {
       save = s;
     });
@@ -43,6 +47,7 @@ test("clear all ten islands with ordinary movement, reload after each and restor
       if (x > c.finish) dir = -1;
       if (jump) j = false;
       jump = j;
+      route.push([dir, Number(j)]);
       app.update(1 / 60, { x: dir, jump: j });
       if (i % 25 === 0) assert.ok(app.draw(null).every(Number.isFinite));
     }
@@ -63,6 +68,7 @@ test("clear all ten islands with ordinary movement, reload after each and restor
     assert.equal(app.state.status, "map");
   }
   assert.equal(campaign(save).cleared, 10);
+  if (process.env.LAGOON_TRACE) writeFileSync(process.env.LAGOON_TRACE, JSON.stringify(routes));
 });
 test("corrupt progress survives session and a held selection never jumps", () => {
   const app = campaign("{", () => assert.fail("invalid save overwritten"));
