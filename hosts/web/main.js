@@ -1,3 +1,6 @@
+import { campaign } from "../../src/campaign.js";
+import { courses, names } from "../../src/courses.js";
+import { unlock, toggle, score } from "./audio.js";
 import { mat4, vec3 } from "gl-matrix";
 import { stage, unit, heldJump, axis } from "../../src/scene/stage.js";
 import { boardHit } from "../openxr/board.js";
@@ -21,7 +24,14 @@ if (!gl) {
   notice.textContent = "WebGL 2 unavailable. Choose 2D.";
   throw Error("WebGL 2 required");
 }
-const g = stage(),
+let stored;
+try {
+  stored = localStorage.getItem("sky-lagoon-v1");
+} catch {}
+const classic = new URLSearchParams(location.search).has("classic");
+const g = classic
+    ? stage()
+    : campaign(stored, (s) => localStorage.setItem("sky-lagoon-v1", s)),
   program = gl.createProgram();
 for (const [type, source] of [
   [gl.VERTEX_SHADER, vs],
@@ -64,8 +74,7 @@ gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 function present(matrix, position, frame) {
   gl.uniformMatrix4fv(vp, false, matrix);
   gl.uniform3fv(eye, position);
-  gl.bindBuffer(gl.ARRAY_BUFFER, instances);
-  gl.bufferData(gl.ARRAY_BUFFER, frame, gl.DYNAMIC_DRAW);
+
   let off = 56;
   for (let i = 0; i < 14; i++) {
     if (i === 7) {
@@ -120,8 +129,23 @@ function pause() {
   last = null;
 }
 $("#reset").onclick = reset;
+$("#map").onclick = () => {
+  if (classic) location.href = "./index.html";
+  else {
+    clear();
+    g.map();
+    home();
+  }
+};
+$("#audio").onclick = () =>
+  ($("#audio").textContent = toggle() ? "Sound on" : "Muted");
+for (const ev of ["pointerdown", "keydown"])
+  addEventListener(ev, unlock, { once: true });
+
 buttons.onclick = pause;
 function press(key) {
+  if (key === "KeyM") $("#map").click();
+  if (key === "Escape" && !classic) $("#map").click();
   if (key === "KeyP") pause();
   if (key === "KeyR") reset();
   if (key === "KeyC") home();
@@ -260,7 +284,13 @@ function inputs(frame, pose) {
   }
   if (center && !recenterEdge && frame) anchor = null;
   recenterEdge = center;
-  if (restart && !resetEdge) reset();
+  if (restart && !resetEdge) {
+    if (classic) reset();
+    else {
+      g.map();
+      home();
+    }
+  }
   resetEdge = restart;
   grip = heldJump(grip, pressure);
   const jump =
@@ -281,7 +311,10 @@ function render(now, frame) {
   if (frame && !anchor) return;
   g.update(last === null ? 0 : (now - last) / 1000, input);
   last = now;
+  score(g);
   const stream = g.draw(frame ? aim : null);
+  gl.bindBuffer(gl.ARRAY_BUFFER, instances);
+  gl.bufferData(gl.ARRAY_BUFFER, stream, gl.DYNAMIC_DRAW);
   if (frame) {
     const layer = session.renderState.baseLayer;
     gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
@@ -333,18 +366,45 @@ function render(now, frame) {
     tick: g.tick,
   });
   $("#stars").textContent = "★".repeat(s.score) + "☆".repeat(3 - s.score);
+  const course = courses[g.selected];
+  $("#level").textContent = classic
+    ? "Sky Lagoon"
+    : g.selected + 1 + " · " + course.name;
+  if (status === "map") {
+    $("#stars").textContent = "★ " + g.cleared * 3 + " / 30";
+    notice.textContent = g.saveError
+      ? "Save unavailable · Play this session"
+      : g.cleared === 10
+        ? "Rainbow restored! Choose an island"
+        : "Select a glowing island or jump to play";
+    $("#hint").textContent = "← → Choose island　 Space Play　 Click to select";
+    buttons.hidden = true;
+    return;
+  }
+  buttons.hidden = false;
+  $("#hint").textContent = "← → Move　 Space Jump　 M Map　 Drag Orbit";
   buttons.textContent = g.paused ? "Resume" : "Pause";
   notice.textContent = g.paused
     ? "Paused"
     : s.status === "won"
-      ? "Lagoon cleared!"
+      ? classic
+        ? "Lagoon cleared!"
+        : (g.saveError ? "Save unavailable" : "Island cleared!") +
+          " · Jump for map"
       : s.status === "lost"
         ? "Time’s up"
         : s.secondsLeft <= 30
           ? s.secondsLeft + " s"
           : s.elapsed < 4
-            ? "Collect three stars and reach the ring"
-            : "";
+            ? classic
+              ? "Collect three stars and reach the ring"
+              : course.tip
+            : !classic &&
+                g.level.actors.actors[4].visible &&
+                !g.level.actors.cleared()
+              ? names[course.number * 5 - 1] +
+                " · Land on the glowing pad when safe"
+              : "";
 }
 const vr = $("#vr");
 if (navigator.xr)

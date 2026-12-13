@@ -317,7 +317,7 @@ struct Host {
     splash.resize(startup.size() / 4);
     memcpy(splash.data(), startup.data(), splash.size() * 4);
     LOG("Sky Lagoon %s", asset("profile.txt").c_str());
-    sim.start(asset("game.js"));
+    sim.start(asset("game.js"),std::string(app->activity->internalDataPath)+"/lagoon-v1.json");
   }
   void center(XrView *views) {
     XrVector3f dir;

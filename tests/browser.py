@@ -79,13 +79,17 @@ if '--xr' in sys.argv:
  pre=pre.replace('</script>',Path('tests/webxr-fixture.js').read_text()+'</script>')
  post=post.replace("check(d.status==='playing','boot')", "check(d.status==='playing','boot')\n"+Path('tests/webxr-flow.js').read_text())
  post=post[:post.index(" if(c.getContext('2d'))")]+" Object.assign(report,d)\n"+post[post.index("}catch(e)"):]
+if '--map' in sys.argv:
+ post=post[:post.index(" check(d.status==='playing','boot')")]+Path("tests/map-flow.js").read_text()+post[post.index("}catch(e)"):]
+elif spatial:
+ pre=pre.replace("let tick", "history.replaceState(null,'','?classic');let tick")
 with HTTPServer(('127.0.0.1',0),Handler) as server,tempfile.TemporaryDirectory() as profile:
  server.timeout=1
- browser=subprocess.Popen([os.environ.get('CHROMIUM',shutil.which('chromium')),'--headless','--window-size=540,340','--enable-unsafe-swiftshader','--use-angle=swiftshader',*(['--no-sandbox'] if os.getenv('ISOLATED_SANDBOX')=='1' else []),'--disable-dev-shm-usage','--disable-background-networking','--user-data-dir='+profile,'http://127.0.0.1:%d/'%server.server_port],stderr=None)
+ browser=subprocess.Popen([os.environ.get('CHROMIUM',shutil.which('chromium')),'--headless','--window-size=960,580' if '--map' in sys.argv else '--window-size=540,340','--enable-unsafe-swiftshader','--use-angle=swiftshader',*(['--no-sandbox'] if os.getenv('ISOLATED_SANDBOX')=='1' else []),'--disable-dev-shm-usage','--disable-background-networking','--user-data-dir='+profile,'http://127.0.0.1:%d/'%server.server_port],stderr=None)
  try:
   limit=time.time()+600
   while not result and time.time()<limit and browser.poll() is None:server.handle_request()
  finally:
   browser.terminate();browser.wait()
  print(result)
- assert result and not result['errors'] and result['status']==('playing' if '--xr' in sys.argv else 'won')
+ assert result and not result['errors'] and result['status']==('playing' if '--xr' in sys.argv or '--map' in sys.argv else 'won')

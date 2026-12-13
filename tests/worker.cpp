@@ -31,7 +31,7 @@ int main() {
     if (!output.empty()) {
       if (samples++ == 0)
         LOG("startup %.3f", seconds() - start);
-      if (output[3] >= 6) {
+      if (sim.traceWon) {
         LOG("winning stars in %f s", seconds() - start);
         return 0;
       }

@@ -113,17 +113,35 @@
         padding: 0.46em 0.65em;
       }
     }
+    @media (max-width: 700px) {
+      header {
+        font-size: 12px;
+        gap: 0.35em;
+      }
+      header nav {
+        flex-wrap: wrap;
+      }
+      #notice {
+        font-size: 13px;
+        white-space: normal;
+        width: max-content;
+        max-width: 90vw;
+        text-align: center;
+      }
+    }
   </style>
   <canvas aria-label="Sky Lagoon 3D platformer"></canvas>
   <header>
     <nav>
-      <span class="pill">Sky Lagoon</span
+      <span class="pill" id="level">Sky Lagoon</span
       ><span id="stars" class="pill">☆☆☆</span>
     </nav>
     <nav>
-      <button id="vr" hidden>Enter VR</button
+      <button id="map">Map</button><button id="audio">Sound on</button
+      ><button id="vr" hidden>Enter VR</button
       ><button id="resetView">Center</button><button id="pause">Pause</button
-      ><button id="reset">Restart</button><a href="./2d.html">2D</a>
+      ><button id="reset">Restart</button><a href="?classic">Classic</a
+      ><a href="./2d.html">2D</a>
     </nav>
   </header>
   <div class="pill" id="notice" role="status"></div>

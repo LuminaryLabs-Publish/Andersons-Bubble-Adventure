@@ -18,7 +18,16 @@ export const pearls = [
 ];
 export const checkpoint = 15.35,
   finish = 31;
-export function createGame() {
+export function createGame(course, encounter) {
+  const {
+    shelves: pads,
+    pearls: stars,
+    checkpoint: flag,
+    finish: ring,
+  } = course ?? { shelves, pearls, checkpoint, finish };
+  const origin = pads[3][0],
+    deck = pads[3][1];
+
   const bindings = {
     pip: { player: true, speed: 7 },
     lift: {
@@ -30,7 +39,10 @@ export function createGame() {
   };
   const geometry = {
     pip: { position: [1.5, 1 + radius, 0], radius },
-    lift: { collisionPosition: [19.3, 2, 0], position: [17.5, 2.2, 0] },
+    lift: {
+      collisionPosition: [origin + pads[3][2] / 2, deck - 0.2, 0],
+      position: [origin, deck, 0],
+    },
   };
   function marker(id, x, y, h, b) {
     bindings[id] = b;
@@ -40,17 +52,19 @@ export function createGame() {
       halfExtents: [0.3, h, 0.5],
     };
   }
-  pearls.forEach(([x, y], i) =>
+  stars.forEach(([x, y], i) =>
     marker("sun" + i, x, y, 0.45, { collectible: true, points: 1 }),
   );
-  marker("flag", checkpoint, 3.45, 0.05, { checkpoint: true });
-  marker("gate", finish, 2.45, 1, { finish: true });
+  marker("flag", flag, (course ? pads[4][1] : 3.5) - 0.05, 0.05, {
+    checkpoint: true,
+  });
+  marker("gate", ring, pads[course ? 10 : 5][1] + 0.9, 1, { finish: true });
   const settings = {
     compactFrameReceipts: true,
     rolling: true,
     jumping: true,
-    seconds: 240,
-    bounds: 40,
+    seconds: course ? Number.MAX_SAFE_INTEGER : 240,
+    bounds: course ? ring + 4 : 40,
     mode: "proximity",
     goal: pearls.length,
     jumpSpeed: 13,
@@ -63,9 +77,25 @@ export function createGame() {
     settings,
     composition: compositionFor(bindings).tree,
   };
-  let lift = 17.5;
+  let lift = origin;
   function surface([x, y], limit, previous) {
-    for (const [i, [left, top, width]] of shelves.entries()) {
+    if (encounter)
+      for (const a of encounter.actors) {
+        if (!a.visible || !a.bridge) continue;
+        const [start, top, w] = a.bridge;
+        if (
+          x >= start &&
+          x <= start + w &&
+          top <= (previous?.[1] ?? y) - radius + 0.12
+        )
+          return {
+            groundHeight: top,
+            normal: { x: 0, y: 1, z: 0 },
+            surface: { colliderId: "thread" + a.id },
+          };
+      }
+    for (let i = pads.length - 1; i >= 0; i--) {
+      const [left, top, width] = pads[i];
       const start = i === 3 ? lift : left;
       if (
         x >= start - 0.12 &&
@@ -84,7 +114,11 @@ export function createGame() {
       surface: { fallZone: true },
     };
   }
-  return createSceneRuntime(data, geometry, surface, (p) => {
-    lift = p.lift?.[0] ?? 17.5;
+  const scene = createSceneRuntime(data, geometry, surface, (p) => {
+    if (encounter) settings.goal = encounter.cleared() ? 3 : 4;
+    lift = p.lift?.[0] ?? origin;
   });
+  // No sequence nodes are mounted by this game. Skip dispatch of unused frame events.
+  scene.engine.driveSequenceNodesWithTick = false;
+  return scene;
 }

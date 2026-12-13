@@ -1,3 +1,4 @@
+import { digestPlugin, vectors } from "./digest.js";
 import { stage as createStage } from "../src/scene/stage.js";
 import { build } from "esbuild";
 import { createBuildDomain } from "nexusengine/domains/build";
@@ -51,6 +52,7 @@ if (!existsSync(key)) {
   ]);
 }
 const js = await build({
+  plugins: [digestPlugin],
   entryPoints: ["hosts/android/runtime.js"],
   bundle: true,
   format: "iife",
@@ -60,6 +62,9 @@ const js = await build({
 });
 const payload =
   "globalThis.TextEncoder=class{encode(s){return new Uint8Array(utf8(String(s)))}};\n" +
+  "for(const [n,h] of " +
+  JSON.stringify(vectors) +
+  '){if(lagoonDigest(utf8("a".repeat(n)))!==h)throw Error("Digest mismatch")}\n' +
   js.outputFiles[0].text;
 write(root + "/game.js", payload);
 const startup = createStage();
@@ -67,12 +72,12 @@ startup.update(0, { pause: true });
 const splash = startup.draw(null);
 const proof = {};
 for (const device of ["Quest", "PICO"]) {
-  const id = "dev.luminarylabs.bubbly." + device.toLowerCase(),
-    label = "Sky Lagoon " + device;
+  const id = "dev.luminarylabs.bubbly.campaign." + device.toLowerCase(),
+    label = "Lagoon Islands " + device;
   const stage = root + "/package-" + device,
     assets = stage + "/assets",
     libs = stage + "/lib/arm64-v8a",
-    apk = out + "/Sky-Lagoon-" + device + "-M02.apk";
+    apk = out + "/Sky-Lagoon-" + device + "-M10.apk";
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(assets, { recursive: true });
   mkdirSync(libs, { recursive: true });
@@ -104,7 +109,7 @@ for (const device of ["Quest", "PICO"]) {
       cp("src/scene/" + name, assets + "/" + name);
     write(
       assets + "/profile.txt",
-      device + " M02 · sticks to move, A/X or squeeze to jump, B/Y to pop",
+      device + " M10 · sticks to move, A/X or squeeze to jump, B/Y to pop",
     );
     cp(root + "/obj/liblagoon.so", libs + "/liblagoon.so");
     cp(
@@ -201,8 +206,8 @@ for (const device of ["Quest", "PICO"]) {
         androidApp: {
           applicationId: id,
           label,
-          versionCode: 20,
-          versionName: "0.2.0",
+          versionCode: 100,
+          versionName: "0.10.0",
         },
         packageBuilder: builder,
       },

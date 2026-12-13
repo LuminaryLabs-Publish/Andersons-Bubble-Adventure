@@ -1,7 +1,13 @@
 #include "quickjs.h"
+#ifdef __ANDROID__
+#include "sound.hpp"
+#endif
+#include "hash.hpp"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cstdio>
+#include <fstream>
 #include <mutex>
 #include <thread>
 using Clock = std::chrono::steady_clock;
@@ -34,6 +40,7 @@ struct Input {
   XrVector3f o{}, d{};
 };
 struct Sim {
+  std::atomic<bool> traceWon{false};
   std::mutex lock;
   Input next{};
   std::vector<float> frame;
@@ -44,12 +51,18 @@ struct Sim {
     if (worker.joinable())
       worker.join();
   }
-  void start(std::string script) {
-    worker = std::thread([this, script] {
+  void start(std::string script, std::string path = "") {
+    worker = std::thread([this, script, path] {
+#ifdef __ANDROID__
+      Chime chime;
+      chime.init();
+#endif
       auto rt = JS_NewRuntime();
       JS_SetMaxStackSize(rt, 512 * 1024);
       auto ctx = JS_NewContext(rt);
       auto global = JS_GetGlobalObject(ctx);
+      JS_SetPropertyStr(ctx, global, "lagoonDigest",
+                        JS_NewCFunction(ctx, digest, "lagoonDigest", 1));
       JS_SetPropertyStr(ctx, global, "structuredClone",
                         JS_NewCFunction(ctx, copyValue, "structuredClone", 1));
       JS_SetPropertyStr(ctx, global, "utf8",
@@ -64,6 +77,13 @@ struct Sim {
           failed = true;
         }
       };
+      if (!path.empty()) {
+        std::ifstream saved(path);
+        std::string json;
+        if (std::getline(saved, json) && json.size() < 512)
+          JS_SetPropertyStr(ctx, global, "savedRun",
+                            JS_NewString(ctx, json.c_str()));
+      }
       auto built = JS_Eval(ctx, script.c_str(), script.size(), "lagoon.js",
                            JS_EVAL_TYPE_GLOBAL);
       check(built);
@@ -137,9 +157,39 @@ struct Sim {
               times.clear();
             }
             lastWon = tail[4];
+            if (lastWon && tail[0] == 290 && tail[1] == 3 && tail[2] == 5 &&
+                tail[3] == 0)
+              traceWon = true;
           }
         }
+#ifdef __ANDROID__
+        if (i.focused && !failed) {
+          auto note = JS_GetPropertyStr(ctx, global, "lagoonNote");
+          int32_t hz = 0;
+          if (JS_IsNumber(note) && JS_ToInt32(ctx, &hz, note) == 0)
+            chime.note(hz);
+          JS_FreeValue(ctx, note);
+        }
+#endif
         JS_FreeValue(ctx, res);
+        if (!path.empty()) {
+          auto save = JS_GetPropertyStr(ctx, global, "nextSave");
+          if (JS_IsString(save)) {
+            auto json = JS_ToCString(ctx, save);
+            if (json) {
+              std::ofstream file(path + ".new");
+              file << json;
+              file.close();
+              if (file &&
+                  std::rename((path + ".new").c_str(), path.c_str()) == 0)
+                JS_SetPropertyStr(ctx, global, "nextSave", JS_UNDEFINED);
+              else
+                LOG("Unable to save campaign");
+              JS_FreeCString(ctx, json);
+            }
+          }
+          JS_FreeValue(ctx, save);
+        }
         std::this_thread::sleep_until(
             Clock::time_point(std::chrono::duration_cast<Clock::duration>(
                 std::chrono::duration<double>(now +

@@ -1,3 +1,5 @@
+import { encounters } from "../encounters.js";
+import { drawCast, scenery } from "./cast.js";
 import {
   createGame,
   step,
@@ -15,36 +17,45 @@ export const axis = (x) =>
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const { sin, cos } = Math;
 // The stream contains seven opaque mesh batches followed by seven translucent batches.
-export function stage() {
-  const game = createGame(),
+export function stage(course = null) {
+  const actors = course ? encounters(course) : null;
+  const pads = course?.shelves ?? shelves,
+    stars = course?.pearls ?? pearls,
+    origin = pads[3][0];
+  const game = createGame(course, actors),
     s = game.state;
   let batches = Array.from({ length: 14 }, () => []),
     packed = new Float32Array(12288);
   let bank = 0,
     prev = [...s.position],
-    oldLift = 17.5,
+    oldLift = origin,
     tick = 0,
+    pool = Array.from({ length: 60 }, () => ({})),
     fx = [],
     face = 1,
     previous = false,
     pending = false,
     clickHeld = false,
-    paused = false,
-    run = 0;
+    paused = false;
   function burst(x, y, count) {
-    for (let i = 0; i < count; i++)
-      fx.push({ x, y, a: i * 2.4, born: tick, id: run + "-" + tick + "-" + i });
-    fx = fx.slice(-60);
+    for (let i = 0; i < count; i++) {
+      const p = pool.pop() ?? fx.shift();
+      p.x = x;
+      p.y = y;
+      p.a = i * 2.4;
+      p.born = tick;
+      fx.push(p);
+    }
   }
   function reset() {
     game.reset();
+    actors?.reset();
     bank = tick = 0;
     face = 1;
     prev = [...s.position];
-    oldLift = 17.5;
-    fx = [];
+    oldLift = origin;
+    while (fx.length) pool.push(fx.pop());
     pending = previous = clickHeld = paused = false;
-    run++;
   }
   function update(dt, input = {}) {
     if (input.reset) reset();
@@ -64,15 +75,19 @@ export function stage() {
         tick++;
         if (input.x) face = Math.sign(input.x);
         prev = [...s.position];
-        oldLift = s.platforms.lift?.[0] ?? 17.5;
+        oldLift = s.platforms.lift?.[0] ?? origin;
+        const control = actors?.advance(game, input.x || 0);
         game.step(step, {
-          x: input.x || 0,
+          x: control?.x ?? (input.x || 0),
           y: 0,
-          jump: pending || !!input.jump,
+          jump: control?.bounce || pending || !!input.jump,
         });
         pending = false;
         for (const e of s.events) {
-          if (e.type === "respawn") prev = [...s.position];
+          if (e.type === "respawn") {
+            prev = [...s.position];
+            actors?.reset(true);
+          }
           if (e.type === "land" && tick < 3) continue;
           burst(
             e.position[0],
@@ -84,10 +99,16 @@ export function stage() {
     }
     previous = !!input.jump;
     clickHeld = !!input.click;
-    fx = fx.filter((p) => tick - p.born < 36);
+    while (fx.length && tick - fx[0].born >= 36) pool.push(fx.shift());
   }
   const lerp = (a, b) => a + (b - a) * clamp(bank / step, 0, 1);
-  const camera = () => clamp(lerp(prev[0], s.position[0]) - 5.5, 0, 16);
+  const camera = () =>
+    clamp(
+      lerp(prev[0], s.position[0]) - 5.5,
+      0,
+      course ? course.finish - 14 : 16,
+    );
+  let clouds;
   function draw(aim, diagnostic = false) {
     for (let b of batches) b.length = 0;
     const cam = camera(),
@@ -131,25 +152,38 @@ export function stage() {
       let a = i * 2.4,
         z = -18 - (i % 4) * 6,
         X = sin(a) * 32 - cam * 0.16;
-      add(0, X, -17 + sin(i * 4) * 3, z, 5, 14, 5, i % 2 ? 0x8986e8 : 0x71b8ef);
+      add(
+        0,
+        X,
+        -17 + sin(i * 4) * 3,
+        z,
+        5,
+        14,
+        5,
+        i % 2 ? (course?.rock ?? 0x8986e8) : (course?.accent ?? 0x71b8ef),
+      );
     }
-    for (let i = 0; i < 32; i++) {
-      let a = i * 2.4,
-        X = sin(a) * 34,
-        Z = cos(a) * 34,
-        Y = -11 + sin(i * 8) * 2;
-      for (let j = -1; j < 2; j++)
-        add(6, X + j * 2.85, Y, Z, 3.35, j === 0 ? 3.5 : 2.2, 3.1, 0xfffaff);
+    if (clouds) batches[6].push(...clouds);
+    else {
+      for (let i = 0; i < 32; i++) {
+        let a = i * 2.4,
+          X = sin(a) * 34,
+          Z = cos(a) * 34,
+          Y = -11 + sin(i * 8) * 2;
+        for (let j = -1; j < 2; j++)
+          add(6, X + j * 2.85, Y, Z, 3.35, j === 0 ? 3.5 : 2.2, 3.1, 0xfffaff);
+      }
+      clouds = batches[6].slice();
     }
     for (let i = 0; i < 27; i++) {
       const a = i * 2.4,
         r = 0.29 + (i % 5) * 0.18;
       ball(17 * sin(a), sin(a * 3 + t * 0.26) * 8, 17 * cos(a), r, 0, 3);
     }
-    for (let i = 0; i < 6; i++) {
-      const [l, top, w] = shelves[i],
+    for (let i = 0; i < pads.length; i++) {
+      const [l, top, w] = pads[i],
         a =
-          (i === 3 ? lerp(oldLift, s.platforms.lift?.[0] ?? 17.5) : l) -
+          (i === 3 ? lerp(oldLift, s.platforms.lift?.[0] ?? origin) : l) -
           cam -
           8.5 +
           w / 2,
@@ -161,7 +195,17 @@ export function stage() {
         half = (right - left) / 2,
         mid = (left + right) / 2;
       if (half < 0.025) continue;
-      add(4, mid, b - 1, 0, half * 0.95, 0.75, 1.03, 0x8054cd, 0.0);
+      add(
+        4,
+        mid,
+        b - 1,
+        0,
+        half * 0.95,
+        0.75,
+        1.03,
+        course?.rock ?? 0x8054cd,
+        0.0,
+      );
       add(1, mid, b - 0.49, 0, half, 0.34, 1.01, 0x7241ba);
       add(1, mid, b - 0.27, 0, half, 0.16, 1.04, i === 3 ? 0xfe5e4d : 0x149cbb);
       add(
@@ -172,7 +216,7 @@ export function stage() {
         half,
         0.115,
         1.05,
-        i === 3 ? 0xffac32 : 0x55f3bc,
+        i === 3 ? 0xffac32 : (course?.cap ?? 0x55f3bc),
       );
       for (let j = -1; j <= 1; j++) {
         add(
@@ -205,7 +249,7 @@ export function stage() {
       if (x >= left && x <= right && y >= b)
         add(0, x, b + 0.013, 0, 0.48, 0.015, 0.27, 0x331c77, 0, 0, 2);
     }
-    for (const [i, [u, v]] of pearls.entries()) {
+    for (const [i, [u, v]] of stars.entries()) {
       const a = u - cam - 8.5,
         b = v - 3.6 + sin(t * 3 + i) * 0.09;
       if (Math.abs(a) > 8.5 || s.collected.includes("sun" + i)) continue;
@@ -223,39 +267,41 @@ export function stage() {
         0.14 * cos(t * 3),
       );
     }
-    const flag = checkpoint - cam - 8.5,
-      gate = finish - cam - 8.5;
+    const flag = (course?.checkpoint ?? checkpoint) - cam - 8.5,
+      gate = (course?.finish ?? finish) - cam - 8.5;
+    const fy = course ? pads[4][1] - 3.5 : 0,
+      gy = course ? pads[10][1] - 1.55 : 0;
     if (Math.abs(flag) < 8.55) {
-      add(1, flag, 0.6, -0.42, 0.04, 0.74, 0.04, 0xffffff);
-      ball(flag, 1.37, -0.42, 0.1, 0xffda55);
+      add(1, flag, fy + 0.6, -0.42, 0.04, 0.74, 0.04, 0xffffff);
+      ball(flag, fy + 1.37, -0.42, 0.1, 0xffda55);
       add(
         1,
         flag + 0.36,
-        0.98,
+        fy + 0.98,
         -0.43,
         0.37,
         0.24,
         0.06,
         s.checkpoint ? 0x11ff9a : 0xff4487,
       );
-      add(3, flag + 0.34, 1, -0.35, 0.14, 0.14, 0.15, 0xffffff);
+      add(3, flag + 0.34, fy + 1, -0.35, 0.14, 0.14, 0.15, 0xffffff);
     }
     if (Math.abs(gate) < 8.5) {
       add(
         2,
         gate,
-        -1.03,
+        gy - 1.03,
         -0.2,
         0.77,
         1.13,
         0.9,
-        s.score === 3 ? 0x46ffca : 0xff8bfa,
+        s.score === 3 && (!actors || actors.cleared()) ? 0x46ffca : 0xff8bfa,
       );
       for (let i = 0; i < 3; i++)
         add(
           3,
           gate + (i - 1) * 0.43,
-          0.37,
+          gy + 0.37,
           -0.2,
           0.18,
           0.18,
@@ -263,7 +309,15 @@ export function stage() {
           s.score > i ? 0xffde36 : 0x865bab,
         );
     }
+    if (course) {
+      scenery(add, course, cam, t);
+      drawCast(add, actors, cam, t);
+    }
     const dy = s.grounded ? 0.02 * sin(t * 6) : 0.05;
+    const stride = s.grounded
+      ? Math.min(1, Math.abs(s.position[0] - prev[0]) * 9) * sin(t * 19)
+      : 0.46;
+    if (actors?.grace) add(2, x, y, 0, 0.63, 0.63, 0.45, 0x65ffdf, 0, 0, 1);
     for (let i of [-1, 1]) {
       add(
         0,
@@ -289,7 +343,16 @@ export function stage() {
         0,
         -i * 0.29,
       );
-      add(0, x + i * 0.22, y - 0.35, 0.1, 0.19, 0.115, 0.23, 0xff70a5);
+      add(
+        0,
+        x + i * (0.22 + 0.06 * stride),
+        y - 0.35 + i * 0.09 * stride,
+        0.1,
+        0.19,
+        0.115,
+        0.23,
+        0xff70a5,
+      );
     }
     add(0, x, y, 0, 0.49, 0.46 + dy, 0.45, 0xffefff);
     add(0, x + face * 0.042, y, 0.26, 0.427, 0.344, 0.24, 0x381e68);
@@ -405,6 +468,8 @@ export function stage() {
     let off = 14;
     batches.forEach((b, i) => {
       packed[i] = b.length / 12;
+      if (off + b.length > packed.length - 5)
+        throw Error("Instance stream overflow");
       packed.set(b, off);
       off += b.length;
     });
@@ -415,6 +480,8 @@ export function stage() {
     draw,
     reset,
     state: s,
+    course,
+    actors,
     get paused() {
       return paused;
     },
