@@ -179,7 +179,7 @@ struct Host {
     hand[1] = path("/user/hand/right");
     XrActionSetCreateInfo ci{XR_TYPE_ACTION_SET_CREATE_INFO};
     strcpy(ci.actionSetName, "lagoon");
-    strcpy(ci.localizedActionSetName, "Sky Lagoon");
+    strcpy(ci.localizedActionSetName, "Andersons Bubble Adventure");
     XR(xrCreateActionSet(instance, &ci, &set));
     auto make = [&](XrAction &out, XrActionType type, const char *name) {
       XrActionCreateInfo c{XR_TYPE_ACTION_CREATE_INFO};
@@ -251,7 +251,7 @@ struct Host {
     android.applicationActivity = activity->clazz;
     XrInstanceCreateInfo ci{XR_TYPE_INSTANCE_CREATE_INFO};
     ci.next = &android;
-    strcpy(ci.applicationInfo.applicationName, "Sky Lagoon");
+    strcpy(ci.applicationInfo.applicationName, "Andersons Bubble Adventure");
     strcpy(ci.applicationInfo.engineName, "NexusEngine");
     ci.applicationInfo.apiVersion = XR_MAKE_VERSION(1, 0, 0);
     ci.enabledExtensionCount = names.size();
@@ -316,7 +316,7 @@ struct Host {
     auto startup = asset("start.bin");
     splash.resize(startup.size() / 4);
     memcpy(splash.data(), startup.data(), splash.size() * 4);
-    LOG("Sky Lagoon %s", asset("profile.txt").c_str());
+    LOG("Andersons Bubble Adventure %s", asset("profile.txt").c_str());
     sim.start(asset("game.js"),std::string(app->activity->internalDataPath)+"/lagoon-v1.json");
   }
   void center(XrView *views) {
@@ -366,11 +366,8 @@ struct Host {
           st.isActive) {
         if (fabsf(st.currentState.x) > fabsf(out.x))
           out.x = st.currentState.x;
-        if (i == 0 && fabsf(st.currentState.y) > .45) {
-          float h = std::clamp(height + .006f * st.currentState.y, -.6f, .6f);
-          anchor.position.y += h - height;
-          height = h;
-        }
+        if (i == 0)
+          out.y = st.currentState.y;
       }
       down[i] = button(thumb);
       out.press = std::max({out.press, analog(grip), analog(trigger),

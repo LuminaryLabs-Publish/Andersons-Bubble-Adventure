@@ -2,6 +2,7 @@ import { digestPlugin, vectors } from "./digest.js";
 import { stage as createStage } from "../src/scene/stage.js";
 import { build } from "esbuild";
 import { createBuildDomain } from "nexusengine/domains/build";
+import { questDeviceProfiles, questDeviceProfileIds } from "./quest-profiles.js";
 import {
   copyFileSync as cp,
   readFileSync as read,
@@ -71,9 +72,9 @@ const startup = createStage();
 startup.update(0, { pause: true });
 const splash = startup.draw(null);
 const proof = {};
-for (const device of ["Quest", "PICO"]) {
-  const id = "dev.luminarylabs.bubbly.campaign." + device.toLowerCase(),
-    label = "Lagoon Islands " + device;
+for (const device of ["Quest"]) {
+  const id = "dev.luminarylabs.bubbly.campaign.quest",
+    label = "Andersons Bubble Adventure · Quest 2 & 3";
   const stage = root + "/package-" + device,
     assets = stage + "/assets",
     libs = stage + "/lib/arm64-v8a",
@@ -92,11 +93,11 @@ for (const device of ["Quest", "PICO"]) {
  <uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM"/>
  <queries><provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker"/><intent><action android:name="org.khronos.openxr.OpenXRRuntimeService"/></intent><intent><action android:name="org.khronos.openxr.OpenXRApiLayerService"/></intent></queries>
  <application android:label="${app.label}" android:hasCode="false" android:extractNativeLibs="true" android:allowBackup="false" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
- ${device === "PICO" ? '<meta-data android:name="pvr.app.type" android:value="vr"/><meta-data android:name="pvr.app.init" android:value="true"/>' : '<meta-data android:name="com.oculus.supportedDevices" android:value="quest2|questpro|quest3|quest3s"/>'}
+ <meta-data android:name="com.oculus.supportedDevices" android:value="${app.supportedDevices.join("|")}"/>
  <activity android:name="android.app.NativeActivity" android:exported="true" android:resizeableActivity="false" android:screenOrientation="landscape" android:launchMode="singleTask" android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode">
  <meta-data android:name="android.app.lib_name" android:value="lagoon"/>
  <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/><category android:name="org.khronos.openxr.intent.category.IMMERSIVE_HMD"/>
- ${device === "Quest" ? '<category android:name="com.oculus.intent.category.VR"/>' : '<category android:name="com.picovr.intent.category.VR"/>'}
+ <category android:name="com.oculus.intent.category.VR"/>
  </intent-filter></activity></application></manifest>`;
     write(stage + "/AndroidManifest.xml", manifest);
     write(
@@ -109,7 +110,7 @@ for (const device of ["Quest", "PICO"]) {
       cp("src/scene/" + name, assets + "/" + name);
     write(
       assets + "/profile.txt",
-      device + " M10 · sticks to move, A/X or squeeze to jump, B/Y to pop",
+      "Quest 2 + Quest 3 · 100 levels · left stick move/navigate · A/X or grip jump · B/Y bubble burst",
     );
     cp(root + "/obj/liblagoon.so", libs + "/liblagoon.so");
     cp(
@@ -201,22 +202,25 @@ for (const device of ["Quest", "PICO"]) {
   const domain = createBuildDomain({
     stateRoot: root,
     toolchainDiscovery: { timeoutMs: 30000 },
+    deviceProfiles: questDeviceProfiles,
     targets: {
       androidXr: {
         androidApp: {
           applicationId: id,
           label,
-          versionCode: 100,
-          versionName: "0.10.0",
+          versionCode: 110,
+          versionName: "0.11.0",
         },
         packageBuilder: builder,
       },
     },
   });
   const services = domain.services,
-    provider = services.targetRegistry.get("android-xr");
+    provider = services.targetRegistry.get("android-xr"),
+    deviceResolution = services.targetRegistry.resolveDeviceProfiles(questDeviceProfileIds);
   const targetPlan = provider.plan({
     executionSelection: { mode: "javascript" },
+    deviceProfiles: deviceResolution,
     toolchains: services.toolchainDiscovery.discover(),
     javascriptFallback: {
       available:
@@ -230,7 +234,13 @@ for (const device of ["Quest", "PICO"]) {
   const result = await provider.execute({ targetPlan, stage });
   const validation = await provider.validate({ result });
   if (!validation.ok) throw Error("Package validation failed");
-  proof[device] = result.packageValidation;
-  console.log(device, proof[device]);
+  proof[device] = {
+    target: "android-xr",
+    deviceProfiles: deviceResolution.profileIds,
+    supportedDevices: targetPlan.androidApp.supportedDevices,
+    packageValidation: result.packageValidation,
+    hardware: "not-tested",
+  };
+  console.log("Quest 2 + Quest 3", proof[device]);
 }
 write(root + "/proof.json", JSON.stringify(proof, null, 2));

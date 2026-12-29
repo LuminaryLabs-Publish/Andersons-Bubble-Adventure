@@ -1,8 +1,8 @@
 import {courses} from "./courses.js";
 import {stage} from "./scene/stage.js";
 export function readSave(raw){if(!raw)return 0;try{const data=JSON.parse(raw);if((data?.version===1||data?.version===2)&&Number.isInteger(data.cleared)&&data.cleared>=0&&data.cleared<=(data.version===1?10:100))return data.cleared;}catch{}return null;}
-export const nodeAt=(i)=>[(i%10)*2.05-9.225,5.85-Math.floor(i/10)*1.27];
-export function campaign(raw,save=()=>{}){const stored=readSave(raw);let cleared=stored??0,selected=Math.min(cleared,99),level=null,locked=false,held=false,dirX=0,dirY=0,time=0,won=0,saveError=stored===null;const buffer=new Float32Array(131072),idle={status:"map",jumps:0,respawns:0,score:0,events:[]};
+export const nodeAt=(i)=>[(i%10)*1.75-7.875,4.4-Math.floor(i/10)*0.98];
+export function campaign(raw,save=()=>{}){const stored=readSave(raw);let cleared=stored??0,selected=Math.min(cleared,99),level=null,locked=false,held=false,dirX=0,dirY=0,time=0,won=0,saveError=stored===null;const buffer=new Float32Array(12288),idle={status:"map",jumps:0,respawns:0,score:0,events:[]};
 function open(i){if(i<0||i>=100||i>cleared||!courses[i])return false;selected=i;level=stage(courses[i]);locked=true;won=0;return true;}
 function map(){level=null;held=true;dirX=dirY=0;won=0;}
 function update(dt,input={}){const fire=!!(input.jump||input.click),down=fire&&!held;held=fire;if(level){if(locked){if(fire)return;locked=false;}if(level.state.status==="won"){won+=dt;if(won>.45&&down){selected=Math.min(99,selected+1);map();}return;}level.update(dt,input);if(level.state.status==="won"&&selected===cleared){cleared++;if(stored!==null)try{save(JSON.stringify({version:2,cleared}));saveError=false;}catch{saveError=true;}}return;}

@@ -14,6 +14,7 @@ const jumps = [24, 79, 137, 191, 246];
 globalThis.advance = function (
   dt,
   x,
+  y,
   pressure,
   fire,
   restart,
@@ -60,6 +61,7 @@ globalThis.advance = function (
   } else
     game.update(Math.min(dt, 3 / 60), {
       x: axis(x),
+      y: axis(y),
       jump: hold,
       click: fire,
       aim,

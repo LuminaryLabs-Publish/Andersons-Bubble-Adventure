@@ -34,7 +34,7 @@ static JSValue utf8(JSContext *ctx, JSValueConst, int, JSValueConst *args) {
   return v;
 }
 struct Input {
-  float x = 0, press = 0;
+  float x = 0, y = 0, press = 0;
   bool fire = false, reset = false, focused = false, probe = false,
        valid = false;
   XrVector3f o{}, d{};
@@ -108,6 +108,7 @@ struct Sim {
           times.clear();
         double args[] = {dt,
                          i.x,
+                         i.y,
                          i.press,
                          double(i.fire),
                          double(i.reset),
@@ -120,10 +121,10 @@ struct Sim {
                          i.d.x,
                          i.d.y,
                          i.d.z};
-        JSValue av[14];
-        for (int j = 0; j < 14; j++)
+        JSValue av[15];
+        for (int j = 0; j < 15; j++)
           av[j] = JS_NewFloat64(ctx, args[j]);
-        auto res = JS_Call(ctx, fn, global, 14, av);
+        auto res = JS_Call(ctx, fn, global, 15, av);
         check(res);
         for (auto v : av)
           JS_FreeValue(ctx, v);

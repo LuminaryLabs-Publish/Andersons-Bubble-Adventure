@@ -76,3 +76,17 @@ The campaign now contains ten themed worlds with ten levels each. Fifty determin
 Use the arrow keys to navigate the 10×10 world map; press Space to enter the selected unlocked level. Existing version-1 saves remain valid for the original ten levels and are upgraded to version 2 as new progress is saved.
 
 Factory and campaign documentation: [50 factories](docs/50-factories.md), [100-level campaign](docs/100-level-campaign.md).
+
+
+## Native Quest 2 + Quest 3 build
+
+The Android XR package is produced through Nexus Engine's Build domain (`n:build:target:android-xr`). The target resolves explicit Quest 2 and Quest 3 ARM64 device profiles and emits one APK whose Oculus manifest declares both supported devices. The game simulation, campaign, encounters and progression remain in the Engine-owned JavaScript runtime embedded in QuickJS; the native OpenXR host owns Android lifecycle, stereo swapchains, head/controller tracking, input adaptation and frame presentation.
+
+Provision the pinned Android/OpenXR toolchain, then run:
+
+```sh
+bash tools/provision.sh
+npm run android
+```
+
+Expected artifact: `dist/Andersons-Bubble-Adventure-Quest-2-3.apk`. Package integrity checks are separate from physical headset qualification. See [Quest 2 + Quest 3 XR build and acceptance](docs/quest-2-quest-3.md).
