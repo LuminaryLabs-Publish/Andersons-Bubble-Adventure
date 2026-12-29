@@ -120,3 +120,5 @@ test("enemy contact uses Engine recovery and grants a protected retry", () => {
   assert.equal(g.state.respawns, 0);
   assert.equal(g.actors.grace, 0);
 });
+
+test("world map supports vertical selection and v1 save compatibility",()=>{const app=campaign(null);app.update(0,{y:-1});assert.equal(app.selected,10);assert.equal(app.open(10),false);assert.equal(readSave('{"version":1,"cleared":10}'),10);assert.equal(readSave('{"version":2,"cleared":100}'),100);});

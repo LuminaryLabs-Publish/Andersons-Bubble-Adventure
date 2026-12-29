@@ -180,6 +180,21 @@ export function stage(course = null) {
         r = 0.29 + (i % 5) * 0.18;
       ball(17 * sin(a), sin(a * 3 + t * 0.26) * 8, 17 * cos(a), r, 0, 3);
     }
+    // Factory-generated scenery is composed from typed content outputs. It is
+    // decorative only; collision and interaction remain owned by game/Engine systems.
+    if (course?.content) {
+      const props = course.content.filter((item) =>
+        ["decoration", "background", "terrain", "atmosphere", "environment-effects"].includes(item.factory),
+      );
+      for (let i = 0; i < props.length; i++) {
+        const item = props[i], seed = item.seed >>> 0;
+        const px = ((seed % 2100) / 100) - 10.5;
+        const py = 1.5 + (((seed >>> 9) % 650) / 100);
+        const size = 0.24 + ((seed >>> 17) % 45) / 100;
+        add(i % 7, px, py, -8 - (i % 4) * 2, size, size * (1.1 + (i % 3) * .3), size,
+          item.visual.color, (seed % 628) / 100, 0, 1);
+      }
+    }
     for (let i = 0; i < pads.length; i++) {
       const [l, top, w] = pads[i],
         a =

@@ -5,10 +5,10 @@ export function readSave(raw) {
   try {
     const data = JSON.parse(raw);
     if (
-      data?.version === 1 &&
+      (data?.version === 1 || data?.version === 2) &&
       Number.isInteger(data.cleared) &&
       data.cleared >= 0 &&
-      data.cleared <= 10
+      data.cleared <= (data.version === 1 ? 10 : 100)
     )
       return data.cleared;
   } catch {}

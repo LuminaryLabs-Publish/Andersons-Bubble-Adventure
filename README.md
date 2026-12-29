@@ -67,3 +67,12 @@ APKs go to dist. Save the verification results from .tmp/proof.json. A new works
 ## Ownership
 
 The game owns its course, presentation and input mapping. NexusEngine owns tick state, jump buffering, platform motion, contact resolution, pickups, checkpoints and completion. Keep adapters here and the Engine pin read-only. Experiments and the retired Kits repository are historical sources only. Begin with the first line of the project spine. Each line is a separate JSON record. Update related records together and preserve one source.engine pin.
+
+
+## 100-level factory campaign
+
+The campaign now contains ten themed worlds with ten levels each. Fifty deterministic content factories produce typed scene, platform, mechanic, character, reward, level, VFX, audio, progression and polish descriptors. The level composer combines all 50 outputs into each course; the game consumes the generated route, actor encounters, collectibles, world palette and factory-generated scenery.
+
+Use the arrow keys to navigate the 10×10 world map; press Space to enter the selected unlocked level. Existing version-1 saves remain valid for the original ten levels and are upgraded to version 2 as new progress is saved.
+
+Factory and campaign documentation: [50 factories](docs/50-factories.md), [100-level campaign](docs/100-level-campaign.md).

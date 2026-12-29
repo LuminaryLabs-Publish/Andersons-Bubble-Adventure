@@ -149,7 +149,7 @@ function press(key) {
   if (key === "KeyP") pause();
   if (key === "KeyR") reset();
   if (key === "KeyC") home();
-  if (["Space", "ArrowUp", "KeyW"].includes(key)) tap = true;
+  if (["Space", "ArrowUp", "KeyW"].includes(key) && g.state.status !== "map") tap = true;
   keys.add(key);
 }
 onkeydown = (e) => {
@@ -222,6 +222,9 @@ function inputs(frame, pose) {
   let x =
       +!!(keys.has("KeyD") || keys.has("ArrowRight")) -
       +!!(keys.has("KeyA") || keys.has("ArrowLeft")),
+    y = g.state.status === "map"
+      ? +!!(keys.has("ArrowUp") || keys.has("KeyW")) - +!!(keys.has("ArrowDown") || keys.has("KeyS"))
+      : 0,
     pressure = 0,
     fire = click,
     restart = false,
@@ -249,6 +252,8 @@ function inputs(frame, pose) {
     const b = (i) => pad.buttons[i]?.value || 0;
     const move = axis(pad.axes[frame ? 2 : 0] || 0);
     if (Math.abs(move) > Math.abs(x)) x = move;
+    const vertical = -axis(pad.axes[frame ? 3 : 1] || 0);
+    if (g.state.status === "map" && Math.abs(vertical) > Math.abs(y)) y = vertical;
     pressure = Math.max(pressure, b(0), b(frame ? 1 : 6), b(frame ? 4 : 7));
     restart ||= frame
       ? source.handedness === "right" && b(3) > 0.5
@@ -274,10 +279,11 @@ function inputs(frame, pose) {
         fire = true;
         aim = pos;
       }
-      const y = axis(pad.axes[3] || 0);
-      if (source.handedness === "left" && y) {
+      const adjustY = axis(pad.axes[3] || 0);
+      if (g.state.status === "map" && Math.abs(adjustY) > Math.abs(y)) y = -adjustY;
+      if (g.state.status !== "map" && source.handedness === "left" && adjustY) {
         const prev = adjust;
-        adjust = Math.min(0.6, Math.max(-0.6, adjust - y * 0.007));
+        adjust = Math.min(0.6, Math.max(-0.6, adjust - adjustY * 0.007));
         anchor[13] += adjust - prev;
       }
     }
@@ -296,7 +302,7 @@ function inputs(frame, pose) {
   const jump =
     tap || keys.has("Space") || keys.has("KeyW") || keys.has("ArrowUp") || grip;
   tap = click = false;
-  return { x, jump, click: fire, aim };
+  return { x, y, jump, click: fire, aim };
 }
 function render(now, frame) {
   if (!!frame !== !!session) return;
@@ -371,13 +377,13 @@ function render(now, frame) {
     ? "Sky Lagoon"
     : g.selected + 1 + " · " + course.name;
   if (status === "map") {
-    $("#stars").textContent = "★ " + g.cleared * 3 + " / 30";
+    $("#stars").textContent = "★ " + g.cleared * 3 + " / 300";
     notice.textContent = g.saveError
       ? "Save unavailable · Play this session"
-      : g.cleared === 10
+      : g.cleared === 100
         ? "Rainbow restored! Choose an island"
         : "Select a glowing island or jump to play";
-    $("#hint").textContent = "← → Choose island　 Space Play　 Click to select";
+    $("#hint").textContent = "← → ↑ ↓ Choose level　 Space Play　 Click to select";
     buttons.hidden = true;
     return;
   }
