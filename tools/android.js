@@ -24,6 +24,7 @@ const run = (exe, args, cwd = root) =>
     encoding: "utf8",
     stdio: ["ignore", "pipe", "inherit"],
   });
+mkdirSync(out, { recursive: true });
 const password = root + "/debug-password";
 if (!process.env.LAGOON_PASSWORD) {
   if (process.env.LAGOON_KEYSTORE)
@@ -78,7 +79,7 @@ for (const device of ["Quest"]) {
   const stage = root + "/package-" + device,
     assets = stage + "/assets",
     libs = stage + "/lib/arm64-v8a",
-    apk = out + "/Sky-Lagoon-" + device + "-M10.apk";
+    apk = out + "/Andersons-Bubble-Adventure-Quest-2-3.apk";
   rmSync(stage, { recursive: true, force: true });
   mkdirSync(assets, { recursive: true });
   mkdirSync(libs, { recursive: true });

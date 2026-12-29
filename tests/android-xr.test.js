@@ -36,3 +36,12 @@ test("native QuickJS bridge and Android runtime agree on 15 input arguments", ()
   assert.match(runtime, /y: axis\(y\)/);
   assert.match(host, /out\.y = st\.currentState\.y/);
 });
+
+test("Android package is built through the Build domain for both Quest profiles", () => {
+  const build = readFileSync("tools/android.js", "utf8");
+  assert.match(build, /createBuildDomain/);
+  assert.match(build, /targetRegistry\.resolveDeviceProfiles\(questDeviceProfileIds\)/);
+  assert.match(build, /deviceProfiles:\s*deviceResolution/);
+  assert.match(build, /get\("android-xr"\)/);
+  assert.match(build, /Andersons-Bubble-Adventure-Quest-2-3\.apk/);
+});

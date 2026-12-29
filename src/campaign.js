@@ -1,7 +1,7 @@
 import {courses} from "./courses.js";
 import {stage} from "./scene/stage.js";
 export function readSave(raw){if(!raw)return 0;try{const data=JSON.parse(raw);if((data?.version===1||data?.version===2)&&Number.isInteger(data.cleared)&&data.cleared>=0&&data.cleared<=(data.version===1?10:100))return data.cleared;}catch{}return null;}
-export const nodeAt=(i)=>[(i%10)*1.75-7.875,4.4-Math.floor(i/10)*0.98];
+export const nodeAt=(i)=>[(i%10)*1.75-7.875,4.1-Math.floor(i/10)*0.91];
 export function campaign(raw,save=()=>{}){const stored=readSave(raw);let cleared=stored??0,selected=Math.min(cleared,99),level=null,locked=false,held=false,dirX=0,dirY=0,time=0,won=0,saveError=stored===null;const buffer=new Float32Array(12288),idle={status:"map",jumps:0,respawns:0,score:0,events:[]};
 function open(i){if(i<0||i>=100||i>cleared||!courses[i])return false;selected=i;level=stage(courses[i]);locked=true;won=0;return true;}
 function map(){level=null;held=true;dirX=dirY=0;won=0;}

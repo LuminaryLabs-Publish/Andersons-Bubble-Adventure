@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "SkyLagoon", __VA_ARGS__)
+#define LOG(...) __android_log_print(ANDROID_LOG_INFO, "AndersonsBubbleAdventure", __VA_ARGS__)
 #include "sim.hpp"
 #define XR(call)                                                               \
   do {                                                                         \
