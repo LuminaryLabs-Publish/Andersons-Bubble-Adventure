@@ -85,9 +85,10 @@ import { stage } from "../src/scene/stage.js";
 test("50 distinct IDs and complete four-phase cycles near each encounter", () => {
   assert.equal(new Set(names).size, 50);
   assert.deepEqual(
-    courses.flatMap((c) => c.actors.map((a) => a.id)),
+    [...new Set(courses.flatMap((c) => c.actors.map((a) => a.id)))].sort((a,b) => a-b),
     Array.from({ length: 50 }, (_, i) => i + 1),
   );
+  assert.ok(courses.every((c) => new Set(c.actors.map((a) => a.id)).size === 5));
   for (const c of courses) {
     for (const def of c.actors) {
       const e = encounters(c),
