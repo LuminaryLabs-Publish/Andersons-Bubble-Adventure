@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { courses } from "../src/courses.js";
 import { padX } from "../src/encounters.js";
-test("clear all ten islands with ordinary movement, reload after each and restore the rainbow", () => {
+test("clear all 100 levels with ordinary movement, reload after each and restore the campaign", () => {
   let save = null;
   const routes = [];
   for (const c of courses) {
@@ -67,7 +67,7 @@ test("clear all ten islands with ordinary movement, reload after each and restor
     app.update(1 / 60, { jump: true });
     assert.equal(app.state.status, "map");
   }
-  assert.equal(campaign(save).cleared, 10);
+  assert.equal(campaign(save).cleared, 100);
   if (process.env.LAGOON_TRACE) writeFileSync(process.env.LAGOON_TRACE, JSON.stringify(routes));
 });
 test("corrupt progress survives session and a held selection never jumps", () => {
